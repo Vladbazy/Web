@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | Студент</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__container">
+            <div class="logo">Мое Имя</div>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#about" class="nav__link">Обо мне</a></li>
+                    <li class="nav__item"><a href="#skills" class="nav__link">Навыки</a></li>
+                    <li class="nav__item"><a href="#portfolio" class="nav__link">Портфолио</a></li>
+                    <li class="nav__item"><a href="#contacts" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="about" class="section about">
+            <div class="container">
+                <h2 class="section__title">Обо мне</h2>
+                <p class="about__text">Я студент КемГУ из группы ФИТ-241</p>
+                <p class="about__text">В свободное время стараюсь учиться, но так же играю с друзьями во всякие выживалки</p>
+            </div>
+        </section>
+
+        <section id="skills" class="section skills">
+            <div class="container">
+                <h2 class="section__title">Навыки</h2>
+                <div class="skills__grid">
+                    <div class="skill__card">
+                        <h3>HTML5 / CSS3</h3>
+                        <div class="skill__bar"><div class="skill__progress" style="width: 85%;"></div></div>
+                        <span>67%</span>
+                    </div>
+                    <div class="skill__card">
+                        <h3>Python / Боты</h3>
+                        <div class="skill__bar"><div class="skill__progress" style="width: 80%;"></div></div>
+                        <span>67%</span>
+                    </div>
+                    <div class="skill__card">
+                        <h3>Git</h3>
+                        <div class="skill__bar"><div class="skill__progress" style="width: 70%;"></div></div>
+                        <span>67%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="section portfolio">
+            <div class="container">
+                <h2 class="section__title">Портфолио</h2>
+                <div class="portfolio__grid">
+                    
+                    <!-- ПРОЕКТ 1: Бот в телеграмме -->
+                    <article class="portfolio__card">
+                        <div class="portfolio__img">🤖</div>
+                        <div class="portfolio__content">
+                            <h3>Бот для фильмов в Telegram</h3>
+                            <p>Телеграм-бот, который предоставляет информацию о фильмах. Реализовано краткое описание кинолент и возможность добавлять понравившиеся фильмы в избранное.</p>
+                        </div>
+                    </article>
+
+                    <!-- ПРОЕКТ 2: Информация про страны -->
+                    <article class="portfolio__card">
+                        <div class="portfolio__img">🌍</div>
+                        <div class="portfolio__content">
+                            <h3>Информация про страны</h3>
+                            <p>Проект (база данных / приложение), который позволяет получать подробную информацию о странах: население, столица, валюта и другие полезные данные.</p>
+                        </div>
+                    </article>
+
+                    <!-- ПРОЕКТ 3: Лабораторная работа -->
+                    <article class="portfolio__card">
+                        <div class="portfolio__img">💻</div>
+                        <div class="portfolio__content">
+                            <h3>Лабораторная работа №1</h3>
+                            <p>Верстка статичной адаптивной страницы-визитки с использованием семантического HTML, Flexbox и Grid Layout.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="section contacts">
+            <div class="container">
+                <h2 class="section__title">Контакты</h2>
+                <ul class="contacts__list">
+                    <li class="contacts__item">📧 Email: <a href="mailto:example@mail.com">test@mail.ru</a></li>
+                    <li class="contacts__item">📱 Телефон: <a href="tel:+79991234567">+7 (999) 999 99 99</a></li>
+                    <li class="contacts__item">💻 GitHub: <a href="https://github.com/" target="_blank">github.com/Vladbazy</a></li>
+                    <li class="contacts__item">💬 Telegram: <a href="https://t.me/" target="_blank">@lab1</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <p class="footer__copy">&copy; 2026 Владислав. Все права защищены.</p>
+            <ul class="footer__links">
+                <li><a href="#about">Наверх ↑</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>
