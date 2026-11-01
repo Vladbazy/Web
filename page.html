@@ -153,6 +153,8 @@
   .counter b { display: inline-block; color: var(--slime); font-variant-numeric: tabular-nums; font-size: 1.15rem; }
   .counter.bump { animation: bump-glow .5s ease-out; }
   .counter.bump b { animation: bump .35s ease-out; }
+  .counter > span { display: flex; flex-direction: column; line-height: 1.15; }
+  .counter small { font-size: .72rem; color: var(--muted); letter-spacing: .02em; }
   @keyframes bump { 40% { transform: scale(1.5) } }
   @keyframes bump-glow { 0% { box-shadow: 0 0 30px rgba(155, 224, 90, .6) } }
 
@@ -181,11 +183,17 @@
     position: absolute; z-index: 2; width: 64px; cursor: crosshair;
     border: 0; background: none; padding: 0;
     animation: rise var(--t, 9s) linear forwards;
+    transition: translate .28s cubic-bezier(.2, .8, .3, 1.3);
   }
   .ghost svg {
     width: 100%; display: block; overflow: visible;
     filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 45%, transparent));
     animation: sway var(--sway, 2s) ease-in-out infinite alternate;
+  }
+  .ghost.golden svg { filter: drop-shadow(0 0 14px rgba(255, 200, 60, .9)) drop-shadow(0 0 4px #fff3c4); }
+  .ghost.golden::after {
+    content: "✦"; position: absolute; top: -6px; right: 2px; color: #fff3c4; font-size: 1rem;
+    animation: blink .6s steps(1) infinite;
   }
   .spark {
     position: absolute; z-index: 5; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
@@ -203,6 +211,8 @@
     animation: plus .8s ease-out forwards;
   }
   @keyframes plus { to { transform: translateY(-50px); opacity: 0 } }
+  .plus.combo { color: var(--glow); text-shadow: 0 0 12px rgba(255, 122, 26, .8); white-space: nowrap; }
+  .plus.combo small { font-size: .7em; color: var(--pumpkin); }
 
   /* graveyard + fog */
   .ground { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; color: var(--shadow); }
@@ -237,7 +247,7 @@
 
   <div class="counter" aria-live="polite">
     <svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 2 C14 2 4 14 4 30 V66 L12 58 L20 66 L30 58 L40 66 L48 58 L56 66 V30 C56 14 46 2 30 2 Z" fill="#9be05a"/><ellipse cx="22" cy="28" rx="4" ry="6" fill="#0c0918"/><ellipse cx="38" cy="28" rx="4" ry="6" fill="#0c0918"/></svg>
-    <span>Поймано: <b id="score">0</b></span>
+    <span><span>Поймано: <b id="score">0</b></span><small id="rank">Первокурсник</small></span>
   </div>
 
   <section class="stage">
@@ -414,20 +424,68 @@
   const ghostTints = ['#efe6d8', '#d6f5c0', '#cfe3ff', '#ead8ff'];
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
   const scoreEl = document.getElementById('score');
+  const rankEl = document.getElementById('rank');
   const counter = scoreEl.closest('.counter');
-  let score = 0;
+  const ranks = [
+    [0, 'Первокурсник'],
+    [10, 'Ловец хвостов'],
+    [25, 'Гроза деканата'],
+    [50, 'Повелитель пересдач'],
+    [100, 'Призрак сессии']
+  ];
+  const COMBO_WINDOW = 1200, MAX_COMBO = 5;
+  let score = 0, combo = 0, lastCatch = 0, rankIdx = 0;
+
+  function addScore(points) {
+    score += points;
+    scoreEl.textContent = score;
+    counter.classList.remove('bump'); void counter.offsetWidth; counter.classList.add('bump');
+    let next = rankIdx;
+    while (next + 1 < ranks.length && score >= ranks[next + 1][0]) next++;
+    if (next !== rankIdx) {
+      rankIdx = next;
+      rankEl.textContent = ranks[rankIdx][1];
+      card.classList.remove('glow'); void card.offsetWidth; card.classList.add('glow');
+      typeOut(`Новое звание: «${ranks[rankIdx][1]}». Деканат уже в курсе.`);
+    }
+  }
+
+  // ghosts sidestep the mouse cursor a few times before giving up
+  scene.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    scene.querySelectorAll('.ghost:not(.poof)').forEach(g => {
+      if (g.dodges <= 0 || g.dodging) return;
+      const r = g.getBoundingClientRect();
+      const dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY;
+      if (dx * dx + dy * dy > 90 * 90) return;
+      const base = r.left - (g.offsetX || 0);
+      const dir = dx === 0 ? (Math.random() < .5 ? -1 : 1) : Math.sign(dx);
+      let target = (g.offsetX || 0) + dir * (70 + Math.random() * 40);
+      // bounce off the scene edges instead of escaping the screen
+      if (base + target < 8 || base + target + r.width > scene.clientWidth - 8) target = (g.offsetX || 0) - dir * 90;
+      g.offsetX = target;
+      g.style.translate = target + 'px 0';
+      g.dodges--;
+      g.dodging = true;
+      setTimeout(() => { g.dodging = false; }, 300);
+    });
+  });
+
   function spawnGhost() {
     if (document.hidden || scene.querySelectorAll('.ghost:not(.poof)').length >= 6) return;
     const g = document.createElement('button');
-    g.className = 'ghost';
-    g.setAttribute('aria-label', 'Поймать призрака');
-    const tint = pick(ghostTints);
+    const golden = Math.random() < .1;
+    g.className = 'ghost' + (golden ? ' golden' : '');
+    g.setAttribute('aria-label', golden ? 'Поймать золотого призрака' : 'Поймать призрака');
+    const tint = golden ? '#ffd56b' : pick(ghostTints);
+    const worth = golden ? 5 : 1;
+    g.dodges = golden ? 3 : 1 + Math.floor(Math.random() * 2);
     g.style.color = tint;
     g.innerHTML = `<svg viewBox="0 0 60 70" fill="currentColor" fill-opacity=".93">${pick(ghostLooks)}</svg>`;
     const w = scene.clientWidth;
     g.style.left = (Math.random() * (w - 80) + 8) + 'px';
     g.style.top = scene.clientHeight + 'px';
-    g.style.setProperty('--t', (7 + Math.random() * 6) + 's');
+    g.style.setProperty('--t', (golden ? 5 + Math.random() * 1.5 : 7 + Math.random() * 6) + 's');
     g.style.setProperty('--sway', (1.6 + Math.random() * 1.4) + 's');
     g.style.scale = (0.7 + Math.random() * 0.6).toFixed(2);
     g.addEventListener('animationend', e => { if (e.target === g) g.remove(); });
@@ -435,13 +493,17 @@
       const m = getComputedStyle(g).transform;
       g.style.setProperty('--pos', m === 'none' ? 'none' : m);
       g.classList.add('poof');
-      scoreEl.textContent = ++score;
-      counter.classList.remove('bump'); void counter.offsetWidth; counter.classList.add('bump');
+      const now = performance.now();
+      combo = now - lastCatch < COMBO_WINDOW ? Math.min(combo + 1, MAX_COMBO) : 1;
+      lastCatch = now;
+      const points = worth * combo;
+      addScore(points);
       // burst from the ghost's centre (works for keyboard activation too)
       const r = g.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-      for (let k = 0; k < 10; k++) {
+      const sparks = golden ? 18 : 10;
+      for (let k = 0; k < sparks; k++) {
         const s = document.createElement('i');
-        const a = k / 10 * Math.PI * 2, dist = 40 + Math.random() * 30;
+        const a = k / sparks * Math.PI * 2, dist = (golden ? 60 : 40) + Math.random() * 30;
         s.className = 'spark';
         s.style.color = tint;
         s.style.left = x + 'px'; s.style.top = y + 'px';
@@ -451,7 +513,8 @@
         setTimeout(() => s.remove(), 600);
       }
       const p = document.createElement('span');
-      p.className = 'plus'; p.textContent = '+1';
+      p.className = 'plus' + (combo > 1 || golden ? ' combo' : '');
+      p.innerHTML = `+${points}` + (combo > 1 ? ` <small>×${combo}</small>` : '');
       p.style.left = (x - 12) + 'px'; p.style.top = (y - 30) + 'px';
       scene.appendChild(p);
       setTimeout(() => p.remove(), 800);
