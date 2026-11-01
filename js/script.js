@@ -409,11 +409,11 @@ function uiScale(){ const r = canvas.getBoundingClientRect(); return r.width ? s
 function drawSelection(c, L){
   const {W, H} = state, m = layoutLayer(c, L, W), s = uiScale(), p = 8 * s, hs = 18 * s;
   c.save(); c.translate(L.x * W, L.y * H); c.rotate(L.rot * Math.PI / 180);
-  c.setLineDash([8 * s, 6 * s]); c.lineWidth = 2.5 * s; c.strokeStyle = '#ff4f8b';
+  c.setLineDash([8 * s, 6 * s]); c.lineWidth = 2 * s; c.strokeStyle = '#ff4d1a';
   c.strokeRect(m.bx - p, -m.bh / 2 - p, m.bw + 2 * p, m.bh + 2 * p);
   c.setLineDash([]);
   const hx = m.bx + m.bw + p, hy = m.bh / 2 + p;
-  c.fillStyle = '#ff4f8b'; c.strokeStyle = '#fff'; c.lineWidth = 3 * s;
+  c.fillStyle = '#ff4d1a'; c.strokeStyle = '#fff'; c.lineWidth = 3 * s;
   c.fillRect(hx - hs / 2, hy - hs / 2, hs, hs); c.strokeRect(hx - hs / 2, hy - hs / 2, hs, hs);
   c.restore();
 }
@@ -695,7 +695,7 @@ function renderCollection(){
   const items = store.get(COL_KEY, []), grid = $('#collectionGrid');
   grid.innerHTML = '';
   if (!items.length){
-    grid.innerHTML = '<div class="collection-empty" style="grid-column:1/-1">Пока пусто. Сделайте мем в редакторе и нажмите «★ В коллекцию».</div>';
+    grid.innerHTML = '<div class="collection-empty" style="grid-column:1/-1">Пока пусто. Сделайте мем в редакторе и нажмите «В коллекцию».</div>';
     return;
   }
   items.forEach(it => {
@@ -713,7 +713,7 @@ $('#btnSave').addEventListener('click', () => {
   sm.getContext('2d').drawImage(full, 0, 0, sm.width, sm.height);
   const items = store.get(COL_KEY, []);
   items.unshift({id:Date.now(), name:state.tpl.name, data:sm.toDataURL('image/jpeg', .85)});
-  if (store.set(COL_KEY, items.slice(0, 16))){ renderCollection(); toast('Сохранено в коллекцию ★'); }
+  if (store.set(COL_KEY, items.slice(0, 16))){ renderCollection(); toast('Сохранено в коллекцию'); }
   else toast('Не удалось сохранить — хранилище браузера недоступно или переполнено');
 });
 
@@ -735,8 +735,8 @@ function renderGallery(){
       <div class="card-body">
         <div class="card-title"><h3>${t.name}</h3><span class="tag">${t.tag}</span></div>
         <div class="card-actions">
-          <button class="btn sm yellow" data-edit>✏️ Изменить</button>
-          <button class="btn sm like" data-like aria-pressed="${!!likes[t.id]}">${likes[t.id] ? '♥ Нравится' : '♡ Лайк'}</button>
+          <button class="btn sm" data-edit>Изменить</button>
+          <button class="btn sm like" data-like aria-pressed="${!!likes[t.id]}" aria-label="Нравится" title="Нравится">${likes[t.id] ? '♥' : '♡'}</button>
         </div>
       </div>`;
     card.querySelector('.thumb').addEventListener('click', () => loadTemplate(t));
@@ -747,11 +747,11 @@ function renderGallery(){
     grid.appendChild(card);
   });
   if (currentFilter === 'liked' && !grid.children.length){
-    grid.innerHTML = '<div class="collection-empty" style="grid-column:1/-1">Вы ещё ничего не лайкнули ♡</div>';
+    grid.innerHTML = '<div class="collection-empty" style="grid-column:1/-1">Вы ещё ничего не отметили</div>';
     return;
   }
   const up = document.createElement('label'); up.className = 'card upload'; up.htmlFor = 'fileInput';
-  up.innerHTML = '<div class="big">📷</div><h3>Свой мем</h3><p>Загрузите любую картинку и подпишите её</p><span class="btn yellow" style="color:var(--ink)">Выбрать фото</span>';
+  up.innerHTML = '<div class="big">+</div><h3>Свой мем</h3><p>Загрузите картинку и подпишите её</p>';
   up.addEventListener('click', () => document.getElementById('editor').scrollIntoView());
   grid.appendChild(up);
 }
@@ -762,14 +762,12 @@ $('#filters').addEventListener('click', e => {
   renderGallery();
 });
 
-/* ================= Тост и бегущая строка ================= */
+/* ================= Тост ================= */
 let toastTimer;
 function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
-const tick = CAPTIONS.map(([a, b]) => `<span>${a} — ${b}</span>`).join('');
-$('#ticker').innerHTML = tick + tick;
 
 /* ================= Старт: ждём шрифты, потом рисуем ================= */
 async function start(){

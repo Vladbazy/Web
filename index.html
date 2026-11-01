@@ -6,41 +6,38 @@
 <title>Мемотека — редактор мемов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Oswald:wght@700&family=PT+Mono&family=Pacifico&family=Rubik:wght@400;500;700;900&family=Russo+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Manrope:wght@400;500;600;700&family=Oswald:wght@700&family=PT+Mono&family=Pacifico&family=Rubik:wght@400;500;700;900&family=Russo+One&family=Unbounded:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap top-row">
-    <a class="logo" href="#gallery">
-      <span class="logo-mark" aria-hidden="true">🗿</span>
-      <span><h1>МЕМОТЕКА</h1><small>любимые мемы, которые можно переделать под себя</small></span>
-    </a>
+    <a class="logo" href="#gallery"><h1>мемотека<span>.</span></h1></a>
     <nav class="links" aria-label="Разделы">
       <a href="#gallery">Галерея</a>
       <a href="#editor">Редактор</a>
       <a href="#collection">Коллекция</a>
     </nav>
   </div>
-  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 </header>
 
 <main>
   <!-- ===== Галерея ===== -->
   <section id="gallery">
     <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">Редактор мемов</p>
+        <p class="lead">Любимые мемы, которые можно переделать под себя. Выберите шаблон или загрузите своё фото.</p>
+      </div>
       <div class="sec-head">
-        <div>
-          <h2>Галерея мемов</h2>
-          <p>Выберите шаблон — и он откроется в редакторе. Все картинки нарисованы кодом на &lt;canvas&gt;.</p>
-        </div>
+        <h2><span class="num">01</span>Галерея</h2>
         <div class="chips" id="filters" role="group" aria-label="Фильтр по теме">
           <button class="chip" data-tag="all" aria-pressed="true">Все</button>
           <button class="chip" data-tag="учёба" aria-pressed="false">Учёба</button>
           <button class="chip" data-tag="код" aria-pressed="false">Код</button>
           <button class="chip" data-tag="жизнь" aria-pressed="false">Жизнь</button>
-          <button class="chip" data-tag="liked" aria-pressed="false">♥ Понравилось</button>
+          <button class="chip" data-tag="liked" aria-pressed="false">Понравилось</button>
         </div>
       </div>
       <div class="grid" id="grid"></div>
@@ -51,11 +48,8 @@
   <section id="editor">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <h2>Редактор</h2>
-          <p>Перетаскивайте надписи и стикеры мышкой или пальцем, тяните розовый уголок — чтобы изменить размер.</p>
-        </div>
-        <button class="btn yellow" id="btnRandomMeme">🎲 Случайный мем</button>
+        <h2><span class="num">02</span>Редактор</h2>
+        <button class="btn ghost" id="btnRandomMeme">Случайный мем</button>
       </div>
 
       <div class="editor">
@@ -67,24 +61,24 @@
           <div class="canvas-box" id="canvasBox">
             <canvas id="memeCanvas" width="600" height="600" aria-label="Холст мема"></canvas>
           </div>
-          <p class="hint">Двойной клик по картинке — новая надпись в этом месте. Колёсико мыши над надписью меняет размер. Delete — удалить, стрелки — сдвинуть. Можно перетащить сюда своё фото.</p>
           <div class="toolbar">
-            <button class="btn yellow" id="btnAddText">＋ Надпись</button>
-            <button class="btn" id="btnRandomCaption">🎲 Подпись</button>
-            <label class="btn blue" for="fileInput">📷 Своё фото</label>
+            <button class="btn primary" id="btnAddText">+ Надпись</button>
+            <button class="btn" id="btnRandomCaption">Случайная подпись</button>
+            <label class="btn" for="fileInput">Своё фото</label>
             <input type="file" id="fileInput" accept="image/*" hidden>
-            <button class="btn" id="btnReset">↺ Сбросить</button>
+            <button class="btn ghost" id="btnReset">Сбросить</button>
           </div>
+          <p class="hint">Перетаскивайте надписи и стикеры, тяните за уголок, чтобы изменить размер. Двойной клик — новая надпись, колёсико — размер, Delete — удалить, стрелки — сдвинуть. Своё фото можно просто перетащить на холст.</p>
         </div>
 
         <div class="panel">
           <div class="box">
-            <h3>🧩 Слои</h3>
+            <h3>Слои</h3>
             <div class="layers" id="layers"></div>
           </div>
 
           <div class="box">
-            <h3>✏️ Выбранный слой</h3>
+            <h3>Выбранный слой</h3>
             <p class="empty-note" id="noSel">Нажмите на надпись или стикер на картинке.</p>
             <fieldset id="layerFields" disabled>
               <div class="field" id="fText">
@@ -99,9 +93,9 @@
                 <div class="field">
                   <span class="lbl">Выравнивание</span>
                   <div class="seg" id="layerAlign">
-                    <button type="button" data-a="left" title="По левому краю">⟸</button>
-                    <button type="button" data-a="center" title="По центру">≡</button>
-                    <button type="button" data-a="right" title="По правому краю">⟹</button>
+                    <button type="button" data-a="left" title="По левому краю">Лево</button>
+                    <button type="button" data-a="center" title="По центру">Центр</button>
+                    <button type="button" data-a="right" title="По правому краю">Право</button>
                   </div>
                 </div>
               </div>
@@ -131,24 +125,24 @@
                   <input type="range" id="layerStrokeW" min="0" max="30">
                 </div>
                 <div class="field">
-                  <label class="toggle" style="align-self:flex-start"><input type="checkbox" id="layerUpper"> ЗАГЛАВНЫЕ БУКВЫ</label>
+                  <label class="toggle" style="align-self:flex-start"><input type="checkbox" id="layerUpper"> Заглавные буквы</label>
                 </div>
               </div>
               <div class="layer-actions">
-                <button type="button" class="btn sm" id="btnDup">⧉ Копия</button>
-                <button type="button" class="btn sm" id="btnFront">⬆ Наверх</button>
-                <button type="button" class="btn sm pink" id="btnDel">✕ Удалить</button>
+                <button type="button" class="btn sm" id="btnDup">Копия</button>
+                <button type="button" class="btn sm" id="btnFront">Наверх</button>
+                <button type="button" class="btn sm danger" id="btnDel">Удалить</button>
               </div>
             </fieldset>
           </div>
 
           <div class="box">
-            <h3>😎 Стикеры</h3>
+            <h3>Стикеры</h3>
             <div class="stickers" id="stickers"></div>
           </div>
 
           <div class="box">
-            <h3>🎨 Картинка</h3>
+            <h3>Картинка</h3>
             <div class="field">
               <label for="fBright">Яркость <output id="oBright"></output></label>
               <input type="range" id="fBright" min="40" max="160" value="100">
@@ -164,16 +158,16 @@
             <div class="toggles">
               <label class="toggle"><input type="checkbox" id="fGray"> Ч/Б</label>
               <label class="toggle"><input type="checkbox" id="fInvert"> Инверсия</label>
-              <label class="toggle"><input type="checkbox" id="fFry"> 🔥 Пережарить</label>
+              <label class="toggle"><input type="checkbox" id="fFry"> Пережарить</label>
             </div>
           </div>
 
           <div class="box">
-            <h3>💾 Готово?</h3>
+            <h3>Экспорт</h3>
             <div class="export-row">
-              <button class="btn pink" id="btnExport">⬇ Скачать PNG</button>
-              <button class="btn" id="btnCopy">📋 Копировать</button>
-              <button class="btn green" id="btnSave">★ В коллекцию</button>
+              <button class="btn primary" id="btnExport">Скачать PNG</button>
+              <button class="btn" id="btnCopy">Копировать</button>
+              <button class="btn" id="btnSave">В коллекцию</button>
             </div>
           </div>
         </div>
@@ -185,10 +179,8 @@
   <section id="collection">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <h2>Моя коллекция</h2>
-          <p>Мемы, которые вы сохранили. Хранятся только в этом браузере.</p>
-        </div>
+        <h2><span class="num">03</span>Коллекция</h2>
+        <p class="sec-note">Хранится только в этом браузере</p>
       </div>
       <div class="collection" id="collectionGrid"></div>
     </div>
@@ -206,12 +198,12 @@
   <div class="modal-card">
     <div class="modal-head">
       <h3 id="modalTitle">Ваш мем</h3>
-      <button class="btn sm" id="modalClose" aria-label="Закрыть">✕</button>
+      <button class="btn sm ghost" id="modalClose" aria-label="Закрыть">✕</button>
     </div>
     <img id="modalImg" alt="Готовый мем">
     <p class="hint" id="modalHint">Если скачивание не началось — нажмите на картинку правой кнопкой мыши (или удерживайте палец) и выберите «Сохранить изображение».</p>
     <div class="modal-actions" id="modalActions">
-      <a class="btn pink" id="modalDownload" download="mem.png">⬇ Скачать ещё раз</a>
+      <a class="btn primary" id="modalDownload" download="mem.png">Скачать ещё раз</a>
     </div>
   </div>
 </div>
