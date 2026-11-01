@@ -69,7 +69,8 @@ section{padding:72px 0 0; scroll-margin-top:64px}
 .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:28px 22px}
 .card{display:flex; flex-direction:column; gap:12px}
 .card .thumb{
-  display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:var(--radius); background:#eee; cursor:pointer;
+  display:block; width:100%; aspect-ratio:1; object-fit:contain; border-radius:var(--radius);
+  background:var(--surface); border:1px solid var(--line); cursor:pointer;
   transition:transform .25s, box-shadow .25s;
 }
 .card .thumb:hover{transform:translateY(-3px); box-shadow:0 12px 30px -12px rgba(0,0,0,.25)}

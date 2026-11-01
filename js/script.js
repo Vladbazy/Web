@@ -17,6 +17,7 @@ const FONTS = {
   comfortaa:{label:'Comfortaa',           css:'Comfortaa, sans-serif', w:700},
   pacifico: {label:'Pacifico',            css:'Pacifico, cursive', w:400},
   mono:     {label:'PT Mono',             css:'"PT Mono", monospace', w:400},
+  serif:    {label:'PT Serif',            css:'"PT Serif", "Times New Roman", serif', w:400},
 };
 const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 
@@ -28,274 +29,60 @@ const T = (text, x, y, o = {}) => Object.assign({
 }, o);
 const S = (emoji, x, y, o = {}) => Object.assign({id:++uid, type:'sticker', text:emoji, x, y, size:90, rot:0, maxW:1, align:'center'}, o);
 
-/* ================= Утилиты рисования ================= */
-function ell(c, x, y, rx, ry, fill, stroke, lw = 6, rot = 0){
-  c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, TAU);
-  if (fill){ c.fillStyle = fill; c.fill(); }
-  if (stroke){ c.lineWidth = lw; c.strokeStyle = stroke; c.stroke(); }
-}
-function circle(c, x, y, r, fill, stroke, lw){ ell(c, x, y, r, r, fill, stroke, lw); }
-function poly(c, pts, fill, stroke, lw = 6){
-  c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath();
-  if (fill){ c.fillStyle = fill; c.fill(); }
-  if (stroke){ c.lineJoin = 'round'; c.lineWidth = lw; c.strokeStyle = stroke; c.stroke(); }
-}
-function rr(c, x, y, w, h, r, fill, stroke, lw = 6){
-  c.beginPath();
-  c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
-  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
-  if (fill){ c.fillStyle = fill; c.fill(); }
-  if (stroke){ c.lineWidth = lw; c.strokeStyle = stroke; c.stroke(); }
-}
-function line(c, pts, color, lw, cap = 'round'){
-  c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
-  c.lineCap = cap; c.lineJoin = 'round'; c.lineWidth = lw; c.strokeStyle = color; c.stroke();
-}
-function drop(c, x, y, s = 1){
-  c.beginPath(); c.moveTo(x, y - 22*s);
-  c.bezierCurveTo(x + 16*s, y - 2*s, x + 14*s, y + 14*s, x, y + 14*s);
-  c.bezierCurveTo(x - 14*s, y + 14*s, x - 16*s, y - 2*s, x, y - 22*s);
-  c.fillStyle = '#4cc9f0'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#1d3557'; c.stroke();
-}
-function sparkle(c, x, y, r, color = '#ffd60a'){
-  c.beginPath();
-  for (let i = 0; i < 8; i++){
-    const a = i * Math.PI / 4, rad = i % 2 ? r * .35 : r;
-    c.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
-  }
-  c.closePath(); c.fillStyle = color; c.fill();
-}
+/* ================= Утилиты ================= */
 function mulberry32(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function mk(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 
-/* ================= Шаблоны (оригинальные рисунки) ================= */
-const OUT = '#2b2118';
-
-function drawCat(c, w, h){
-  const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#b8a4ff'); g.addColorStop(1, '#ffb3d1');
-  c.fillStyle = g; c.fillRect(0, 0, w, h);
-  c.save(); c.font = '90px "Russo One", sans-serif'; c.fillStyle = 'rgba(255,255,255,.55)'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  [[90, 210, -.3], [510, 190, .25], [525, 430, .15], [78, 440, -.2]].forEach(([x, y, r]) => { c.save(); c.translate(x, y); c.rotate(r); c.fillText('?', 0, 0); c.restore(); });
-  c.restore();
-  ell(c, 300, 650, 230, 190, '#f4a259', OUT);
-  poly(c, [[150, 275], [175, 105], [270, 215]], '#f4a259', OUT);
-  poly(c, [[450, 275], [425, 105], [330, 215]], '#f4a259', OUT);
-  poly(c, [[180, 245], [190, 145], [245, 215]], '#ffb4c2');
-  poly(c, [[420, 245], [410, 145], [355, 215]], '#ffb4c2');
-  ell(c, 300, 345, 178, 150, '#f4a259', OUT);
-  [-42, 0, 42].forEach(k => line(c, [[300 + k, 205], [300 + k * 1.15, 232], [300 + k, 258]], '#d9782b', 10));
-  ell(c, 205, 405, 32, 18, 'rgba(255,110,140,.45)');
-  ell(c, 395, 405, 32, 18, 'rgba(255,110,140,.45)');
-  ell(c, 235, 328, 44, 50, '#fff', OUT, 5);
-  ell(c, 368, 335, 44, 30, '#fff', OUT, 5);
-  circle(c, 254, 336, 20, '#1b1b1b'); circle(c, 386, 338, 15, '#1b1b1b');
-  circle(c, 260, 328, 6, '#fff'); circle(c, 391, 333, 5, '#fff');
-  c.beginPath(); c.moveTo(188, 255); c.quadraticCurveTo(235, 215, 282, 250); c.lineWidth = 9; c.lineCap = 'round'; c.strokeStyle = OUT; c.stroke();
-  line(c, [[325, 296], [412, 284]], OUT, 9);
-  poly(c, [[284, 382], [316, 382], [300, 398]], '#ff7a93', OUT, 3);
-  c.beginPath(); c.moveTo(268, 420); c.quadraticCurveTo(284, 432, 300, 414); c.quadraticCurveTo(316, 398, 334, 414);
-  c.lineWidth = 5; c.strokeStyle = OUT; c.stroke();
-  [[[215, 398], [105, 382]], [[215, 412], [100, 425]], [[385, 398], [495, 382]], [[385, 412], [500, 425]]].forEach(p => line(c, p, OUT, 3));
-}
-
-function drawButtons(c, w, h){
-  c.fillStyle = '#cfe8ff'; c.fillRect(0, 0, w, h);
-  for (let x = 0; x < w; x += 40){ c.fillStyle = 'rgba(255,255,255,.45)'; c.fillRect(x, 0, 18, h); }
-  rr(c, 55, 50, 490, 250, 24, '#9aa5b1', '#2b2d42');
-  [[78, 72], [522, 72], [78, 278], [522, 278]].forEach(([x, y]) => circle(c, x, y, 7, '#6c757d', '#2b2d42', 3));
-  const button = (cx, cy) => {
-    ell(c, cx, cy + 24, 90, 46, '#7a0c14', '#2b2d42', 5);
-    c.fillStyle = '#7a0c14'; c.fillRect(cx - 90, cy, 180, 24);
-    line(c, [[cx - 90, cy], [cx - 90, cy + 24]], '#2b2d42', 5, 'butt');
-    line(c, [[cx + 90, cy], [cx + 90, cy + 24]], '#2b2d42', 5, 'butt');
-    ell(c, cx, cy, 90, 46, '#ef233c', '#2b2d42', 5);
-    ell(c, cx - 28, cy - 16, 32, 10, 'rgba(255,255,255,.5)');
-  };
-  button(185, 160); button(415, 160);
-  circle(c, 300, 480, 118, '#ffd3a5', '#2b2d42', 6);
-  line(c, [[232, 432], [280, 414]], '#2b2d42', 8);
-  line(c, [[320, 414], [368, 432]], '#2b2d42', 8);
-  circle(c, 258, 458, 13, '#222'); circle(c, 342, 458, 13, '#222');
-  circle(c, 262, 453, 4, '#fff'); circle(c, 346, 453, 4, '#fff');
-  c.beginPath(); c.moveTo(255, 528);
-  for (let i = 1; i <= 6; i++) c.lineTo(255 + i * 15, 528 + (i % 2 ? -9 : 0));
-  c.lineWidth = 6; c.strokeStyle = '#2b2d42'; c.lineJoin = 'round'; c.stroke();
-  drop(c, 196, 425, 1.1); drop(c, 410, 400); drop(c, 222, 492, .8); drop(c, 395, 470, .7);
-}
-
-function drawExpect(c, w, h){
-  c.fillStyle = '#d8f3dc'; c.fillRect(0, 0, w / 2, h);
-  c.fillStyle = '#f3e1cf'; c.fillRect(w / 2, 0, w / 2, h);
-  // идеальный торт
-  ell(c, 150, 470, 125, 24, '#fff', '#333', 4);
-  rr(c, 62, 360, 176, 105, 12, '#ff8fab', OUT, 5);
-  rr(c, 92, 280, 116, 88, 12, '#ffc8dd', OUT, 5);
-  const drips = (x0, x1, y) => {
-    c.beginPath(); c.moveTo(x0, y);
-    const n = 6, step = (x1 - x0) / n;
-    for (let i = 0; i < n; i++){ const x = x0 + step * i; c.quadraticCurveTo(x + step / 2, y + (i % 2 ? 26 : 16), x + step, y); }
-    c.lineTo(x1, y - 6); c.lineTo(x0, y - 6); c.closePath(); c.fillStyle = '#fff'; c.fill();
-  };
-  drips(66, 234, 368); drips(96, 204, 288);
-  circle(c, 150, 264, 17, '#d00000', OUT, 4);
-  line(c, [[150, 248], [160, 226]], '#2d6a4f', 4);
-  circle(c, 145, 258, 5, 'rgba(255,255,255,.7)');
-  [[70, 230, 16], [235, 250, 12], [215, 180, 18], [95, 320, 9], [240, 320, 10]].forEach(([x, y, r]) => sparkle(c, x, y, r));
-  // реальность
-  ell(c, 450, 470, 125, 24, '#fff', '#333', 4);
-  c.beginPath(); c.moveTo(352, 466);
-  c.bezierCurveTo(350, 410, 410, 392, 448, 418);
-  c.bezierCurveTo(482, 382, 552, 418, 548, 466); c.closePath();
-  c.fillStyle = '#8d5b3d'; c.fill(); c.lineWidth = 5; c.strokeStyle = OUT; c.stroke();
-  ell(c, 445, 432, 46, 12, 'rgba(255,175,204,.95)', null, 0, .15);
-  ell(c, 500, 445, 18, 7, 'rgba(255,175,204,.95)', null, 0, -.2);
-  c.save(); c.translate(472, 412); c.rotate(1.05);
-  rr(c, -7, -46, 14, 46, 4, '#4cc9f0', OUT, 3); c.restore();
-  [[380, 480], [520, 478], [410, 485], [560, 470]].forEach(([x, y]) => circle(c, x, y, 5, '#6f4518'));
-  // муха
-  c.setLineDash([4, 6]); c.beginPath(); c.arc(470, 330, 38, .3, 5.4); c.lineWidth = 2; c.strokeStyle = '#555'; c.stroke(); c.setLineDash([]);
-  ell(c, 503, 318, 9, 6, 'rgba(200,220,255,.9)', '#555', 1.5, -.5);
-  ell(c, 513, 322, 9, 6, 'rgba(200,220,255,.9)', '#555', 1.5, .5);
-  circle(c, 506, 330, 6, '#222');
-  line(c, [[300, 0], [300, h]], OUT, 6, 'butt');
-}
-
-function drawBrain(c, w, h){
-  const inner = ['#3b3b55', '#4361ee', '#9d4edd', '#ffd60a'];
-  for (let i = 0; i < 4; i++){
-    const y0 = i * 150, cx = 450, cy = y0 + 75;
-    c.fillStyle = '#fff'; c.fillRect(0, y0, 300, 150);
-    const g = c.createRadialGradient(cx, cy, 5, cx, cy, 170);
-    g.addColorStop(0, inner[i]); g.addColorStop(1, '#0b0b1a');
-    c.fillStyle = g; c.fillRect(300, y0, 300, 150);
-    if (i === 3){
-      c.save(); c.beginPath(); c.rect(300, y0, 300, 150); c.clip();
-      for (let k = 0; k < 18; k++){
-        const a = k / 18 * TAU;
-        line(c, [[cx + Math.cos(a) * 60, cy + Math.sin(a) * 45], [cx + Math.cos(a) * 200, cy + Math.sin(a) * 200]], 'rgba(255,240,150,.55)', 4);
-      }
-      c.restore();
-    }
-    const s = .62 + i * .14;
-    c.save();
-    c.shadowColor = i ? inner[i] : 'transparent'; c.shadowBlur = 8 + i * 16;
-    ell(c, cx, cy, 72 * s, 52 * s, '#ffafcc', '#c9184a', 4);
-    c.restore();
-    line(c, [[cx, cy - 50 * s], [cx, cy + 50 * s]], '#c9184a', 3);
-    [[-38, -18], [-30, 16], [24, -20], [34, 14], [-6, 30], [8, -34]].forEach(([dx, dy]) => {
-      c.beginPath(); c.arc(cx + dx * s, cy + dy * s, 14 * s, .4, 2.8); c.lineWidth = 3; c.strokeStyle = '#e56b8f'; c.stroke();
-    });
-  }
-  c.lineWidth = 5; c.strokeStyle = '#111';
-  [150, 300, 450].forEach(y => line(c, [[0, y], [w, y]], '#111', 5, 'butt'));
-  line(c, [[300, 0], [300, h]], '#111', 5, 'butt');
-}
-
-function drawDuck(c, w, h){
-  c.fillStyle = '#1e1e2e'; c.fillRect(0, 0, w, h);
-  const rnd = mulberry32(42), cols = ['#89b4fa', '#f38ba8', '#a6e3a1', '#f9e2af', '#cba6f7', '#6c7086'];
-  for (let row = 0; row < 14; row++){
-    const y = 26 + row * 31; let x = 30 + Math.floor(rnd() * 3) * 28;
-    const segs = 1 + Math.floor(rnd() * 4);
-    for (let s = 0; s < segs; s++){
-      const sw = 30 + rnd() * 100; if (x + sw > 570) break;
-      rr(c, x, y, sw, 12, 6, cols[Math.floor(rnd() * cols.length)]); x += sw + 12;
-    }
-  }
-  c.fillStyle = '#8d6346'; c.fillRect(0, 470, w, 130);
-  c.fillStyle = '#a47551'; c.fillRect(0, 462, w, 14);
-  ell(c, 320, 482, 160, 16, 'rgba(0,0,0,.35)');
-  poly(c, [[430, 385], [495, 325], [470, 420]], '#ffd60a', '#3d2c00');
-  ell(c, 320, 410, 140, 78, '#ffd60a', '#3d2c00');
-  ell(c, 350, 410, 62, 36, '#ffc300', '#3d2c00', 5, -.2);
-  circle(c, 228, 300, 76, '#ffd60a', '#3d2c00', 6);
-  ell(c, 150, 322, 44, 18, '#ff8800', '#3d2c00', 5);
-  line(c, [[110, 324], [188, 324]], '#3d2c00', 3);
-  circle(c, 212, 284, 14, '#111'); circle(c, 217, 279, 5, '#fff');
-  ell(c, 244, 330, 17, 9, 'rgba(255,120,80,.5)');
-  rr(c, 385, 150, 160, 74, 18, '#fff', '#3d2c00', 4);
-  poly(c, [[410, 220], [395, 255], [440, 222]], '#fff');
-  line(c, [[410, 224], [395, 255], [440, 224]], '#3d2c00', 4);
-  c.font = '900 34px Rubik, sans-serif'; c.fillStyle = '#1e1e2e'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillText('кря?', 465, 188);
-}
-
-function drawChart(c, w, h){
-  c.fillStyle = '#fdfdfd'; c.fillRect(0, 0, w, h);
-  c.lineWidth = 1.5; c.strokeStyle = '#d6e6ff';
-  for (let x = 0; x <= w; x += 30){ c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
-  for (let y = 0; y <= h; y += 30){ c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
-  const pts = [[90, 140], [140, 150], [190, 182], [240, 226], [290, 276], [340, 330], [390, 382], [430, 440], [462, 250], [495, 462], [545, 482]];
-  c.beginPath(); c.moveTo(pts[0][0], 500); pts.forEach(([x, y]) => c.lineTo(x, y)); c.lineTo(545, 500); c.closePath();
-  c.fillStyle = 'rgba(230,57,70,.13)'; c.fill();
-  line(c, [[70, 110], [70, 500], [565, 500]], '#111', 6, 'square');
-  poly(c, [[70, 95], [58, 118], [82, 118]], '#111');
-  poly(c, [[580, 500], [557, 488], [557, 512]], '#111');
-  line(c, pts, '#e63946', 8);
-  poly(c, [[560, 488], [532, 466], [528, 494]], '#e63946');
-  pts.forEach(([x, y]) => circle(c, x, y, 6, '#fff', '#e63946', 3));
-  c.font = '700 24px Rubik, sans-serif'; c.fillStyle = '#333'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  [['СЕН', 115], ['ОКТ', 245], ['НОЯ', 380], ['ДЕК', 515]].forEach(([t, x]) => c.fillText(t, x, 530));
-  c.font = '26px Pacifico, cursive'; c.fillStyle = '#3a86ff'; c.fillText('дедлайн!', 470, 196);
-  line(c, [[468, 214], [464, 236]], '#3a86ff', 3);
-  c.save(); c.translate(36, 300); c.rotate(-Math.PI / 2); c.font = '700 20px Rubik, sans-serif'; c.fillStyle = '#555'; c.fillText('мотивация, %', 0, 0); c.restore();
-}
-
-function drawPC(c, w, h){
-  c.fillStyle = '#2a9d8f'; c.fillRect(0, 0, w, h);
-  for (let y = 20; y < 500; y += 40) for (let x = (y / 40 % 2) * 20 + 10; x < w; x += 40) circle(c, x, y, 3, 'rgba(255,255,255,.18)');
-  c.fillStyle = '#6d4c41'; c.fillRect(0, 500, w, 100);
-  c.fillStyle = '#8d6e63'; c.fillRect(0, 494, w, 12);
-  [[468, 102, 22], [496, 74, 28], [530, 44, 34]].forEach(([x, y, r]) => circle(c, x, y, r, 'rgba(230,230,230,.6)'));
-  poly(c, [[262, 395], [338, 395], [362, 470], [238, 470]], '#d6c7b0', OUT, 5);
-  rr(c, 195, 462, 210, 34, 12, '#e9dcc9', OUT, 5);
-  rr(c, 115, 115, 370, 290, 24, '#e9dcc9', OUT, 6);
-  rr(c, 145, 145, 310, 220, 10, '#0b3d2e', OUT, 4);
-  c.font = '22px "PT Mono", monospace'; c.fillStyle = '#7CFC00'; c.textAlign = 'left'; c.textBaseline = 'top';
-  ['C:\\> lab1.exe', 'Компиляция... OK', 'Тесты: 1/1 ✔', '_'].forEach((t, i) => c.fillText(t, 165, 165 + i * 32));
-  circle(c, 445, 388, 6, '#2ec4b6', OUT, 2);
-  const tape = (x, y, tw, th, r) => {
-    c.save(); c.translate(x, y); c.rotate(r);
-    c.fillStyle = 'rgba(158,158,158,.95)'; c.fillRect(-tw / 2, -th / 2, tw, th);
-    c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(-tw / 2, -th / 2 + 4, tw, 5);
-    c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 2; c.strokeRect(-tw / 2, -th / 2, tw, th);
-    c.restore();
-  };
-  tape(150, 150, 150, 34, -.75); tape(150, 150, 150, 34, .75);
-  tape(455, 380, 120, 30, .7);
-  tape(300, 432, 130, 26, .35); tape(300, 432, 130, 26, -.35);
-  c.save(); c.translate(395, 318); c.rotate(.12);
-  rr(c, -42, -30, 84, 60, 4, '#ffd23f', OUT, 2);
-  c.font = '900 13px Rubik, sans-serif'; c.fillStyle = '#c1121f'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillText('НЕ', 0, -10); c.fillText('ТРОГАТЬ!', 0, 8); c.restore();
-  const spark = (x, y, s) => {
-    line(c, [[x, y], [x + 14 * s, y + 10 * s], [x + 4 * s, y + 20 * s], [x + 20 * s, y + 34 * s]], '#ffd60a', 5);
-    sparkle(c, x - 4, y - 4, 12 * s, '#fff3b0');
-  };
-  spark(70, 190, 1.2); spark(505, 230, 1); spark(80, 330, .9); spark(510, 330, 1.1);
-}
-
+/* ================= Шаблоны (картинки из img/memes, встроены в js/memes.js) =================
+   s — размер шрифта в долях ширины картинки, x/y — центр надписи в долях ширины/высоты */
+const DARK = {color:'#111111', stroke:0, upper:false, font:'rubik'};
 const TEMPLATES = [
-  {id:'cat', name:'Кот-аналитик', tag:'учёба', w:600, h:600, draw:drawCat,
-   layers:() => [T('Когда препод говорит', .5, .085), T('«это было на лекции»', .5, .915)]},
-  {id:'buttons', name:'Два выбора', tag:'жизнь', w:600, h:600, draw:drawButtons,
-   layers:() => [T('Спать', .308, .262, {size:30, maxW:.26}), T('Доделать лабу', .692, .262, {size:26, maxW:.26}), T('Я в 3 ночи', .5, .93)]},
-  {id:'expect', name:'Ожидание / реальность', tag:'жизнь', w:600, h:600, draw:drawExpect,
-   layers:() => [T('Ожидание', .25, .085, {size:36, maxW:.46}), T('Реальность', .75, .085, {size:36, maxW:.46}), T('Мой первый торт', .5, .925)]},
-  {id:'brain', name:'Мозг растёт', tag:'код', w:600, h:600, draw:drawBrain,
+  {id:'fresco', name:'Жак Фреско', tag:'жизнь',
+   layers:() => [T('Если долго не спать, то захочется спать', .29, .42, {...DARK, font:'serif', s:.048, maxW:.5})]},
+  {id:'drake', name:'Дрейк', tag:'код',
+   layers:() => [T('Читать документацию', .75, .25, {...DARK, s:.06, maxW:.44}), T('Спросить у нейросети', .75, .75, {...DARK, s:.06, maxW:.44})]},
+  {id:'buttons', name:'Две кнопки', tag:'учёба',
+   layers:() => [T('Спать', .3, .14, {...DARK, s:.05, maxW:.28, rot:-14}), T('Доделать лабу', .63, .11, {...DARK, s:.045, maxW:.24, rot:-14}), T('Я в 3 ночи', .5, .92, {s:.075})]},
+  {id:'boyfriend', name:'Отвлечённый парень', tag:'код',
+   layers:() => [T('Новый фреймворк', .3, .78, {s:.045, maxW:.3}), T('Я', .56, .12, {s:.05, maxW:.2}), T('Проект, который надо доделать', .84, .2, {s:.04, maxW:.28})]},
+  {id:'brain', name:'Растущий мозг', tag:'код',
    layers:() => [
-     T('console.log("тут")', .25, .125, {font:'mono', size:26, maxW:.44, color:'#111', stroke:0, upper:false}),
-     T('console.log("тут 2")', .25, .375, {font:'mono', size:26, maxW:.44, color:'#111', stroke:0, upper:false}),
-     T('отладчик и брейкпоинты', .25, .625, {font:'mono', size:26, maxW:.44, color:'#111', stroke:0, upper:false}),
-     T('объяснить баг уточке', .25, .875, {font:'mono', size:26, maxW:.44, color:'#111', stroke:0, upper:false})]},
-  {id:'duck', name:'Утка-отладчик', tag:'код', w:600, h:600, draw:drawDuck,
-   layers:() => [T('Объяснил баг утке', .5, .085), T('Нашёл его на полуслове', .5, .925, {size:40})]},
-  {id:'chart', name:'График мотивации', tag:'учёба', w:600, h:600, draw:drawChart,
-   layers:() => [T('Мотивация за семестр', .5, .085, {color:'#111', strokeColor:'#ffd23f', stroke:.14, size:42}),
-                 T('зато стабильно', .5, .945, {font:'pacifico', upper:false, color:'#e63946', stroke:0, size:32})]},
-  {id:'pc', name:'Не трогай — работает', tag:'код', w:600, h:600, draw:drawPC,
-   layers:() => [T('Оно работает', .5, .08), T('Никто не знает почему', .5, .93, {size:40})]},
+     T('console.log("тут")', .25, .125, {...DARK, font:'mono', s:.055, maxW:.46}),
+     T('console.log("тут 2")', .25, .375, {...DARK, font:'mono', s:.055, maxW:.46}),
+     T('отладчик и брейкпоинты', .25, .625, {...DARK, font:'mono', s:.055, maxW:.46}),
+     T('объяснить баг уточке', .25, .87, {...DARK, font:'mono', s:.055, maxW:.46})]},
+  {id:'yelling', name:'Кричащая женщина и кот', tag:'жизнь',
+   layers:() => [T('Мама: почему ты опять не спишь?!', .25, .11, {...DARK, s:.045, maxW:.46}), T('Я в 3 ночи с ноутбуком', .75, .11, {...DARK, s:.045, maxW:.46})]},
+  {id:'changemind', name:'Переубеди меня', tag:'код',
+   layers:() => [T('Табы лучше пробелов', .65, .74, {...DARK, s:.05, maxW:.4})]},
+  {id:'fine', name:'Всё нормально', tag:'учёба',
+   layers:() => [T('Дедлайн через час', .5, .12, {s:.065}), T('Всё нормально', .5, .88, {s:.065})]},
+  {id:'rollsafe', name:'Думай', tag:'учёба',
+   layers:() => [T('Нельзя завалить экзамен', .5, .1, {s:.06}), T('если на него не прийти', .5, .9, {s:.06})]},
+  {id:'harold', name:'Скрытая боль', tag:'код',
+   layers:() => [T('Когда код работает', .5, .08, {s:.075}), T('и ты не знаешь почему', .5, .92, {s:.07})]},
+  {id:'simply', name:'Нельзя просто так', tag:'код',
+   layers:() => [T('Нельзя просто так взять', .5, .1, {s:.065}), T('и отцентрировать div', .5, .9, {s:.065})]},
+  {id:'disaster', name:'Девочка и пожар', tag:'код',
+   layers:() => [T('Удалил одну строчку', .5, .1, {s:.07}), T('сломалось всё', .5, .9, {s:.07})]},
+  {id:'monkey', name:'Обезьянка', tag:'учёба',
+   layers:() => [T('Кто не сделал домашку?', .5, .09, {s:.065}), T('Я:', .5, .91, {s:.06})]},
 ];
+/* надписи шаблона в пикселях конкретной картинки */
+function templateLayers(tpl){
+  return tpl.layers().map(L => L.s ? {...L, size:Math.round(L.s * tpl.w)} : L);
+}
+/* загружаем картинки: из js/memes.js (работает и при открытии файла с диска), иначе — из папки img/memes */
+function loadImage(src){
+  return new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
+}
+async function prepareTemplate(t){
+  const data = window.MEME_IMAGES && window.MEME_IMAGES[t.id];
+  const img = await loadImage(data || `img/memes/${t.id}.jpg`);
+  const max = 900, k = Math.min(1, max / Math.max(img.width, img.height));
+  t.w = Math.round(img.width * k); t.h = Math.round(img.height * k);
+  t.image = mk(t.w, t.h); t.image.getContext('2d').drawImage(img, 0, 0, t.w, t.h);
+}
 
 const CAPTIONS = [
   ['Написал код с первого раза', 'и он сразу заработал'],
@@ -390,10 +177,8 @@ const selected = () => state.layers.find(l => l.id === state.sel) || null;
 function renderBase(){
   const {tpl, W, H} = state;
   const b = mk(W, H), c = b.getContext('2d');
-  if (tpl.image){
-    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
-    c.drawImage(tpl.image, 0, 0, W, H);
-  } else tpl.draw(c, W, H);
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  c.drawImage(tpl.image, 0, 0, W, H);
   state.base = b;
   state.filtered = applyFilters(b, state.filters);
 }
@@ -427,7 +212,7 @@ function loadTemplate(tpl, {scroll = true} = {}){
   state.tpl = tpl;
   state.W = tpl.w; state.H = tpl.h;
   canvas.width = tpl.w; canvas.height = tpl.h;
-  state.layers = tpl.layers();
+  state.layers = templateLayers(tpl);
   state.sel = null;
   state.filters = {...DEFAULT_FILTERS};
   syncFilterUI();
@@ -721,8 +506,9 @@ $('#btnSave').addEventListener('click', () => {
 let currentFilter = 'all';
 function thumbFor(t){
   const c = mk(t.w, t.h), x = c.getContext('2d');
-  t.draw(x, t.w, t.h); t.layers().forEach(L => drawLayer(x, L, t.w, t.h));
-  const s = mk(360, 360); s.getContext('2d').drawImage(c, 0, 0, 360, 360);
+  x.drawImage(t.image, 0, 0); templateLayers(t).forEach(L => drawLayer(x, L, t.w, t.h));
+  const k = Math.min(1, 480 / Math.max(t.w, t.h)), s = mk(Math.round(t.w * k), Math.round(t.h * k));
+  s.getContext('2d').drawImage(c, 0, 0, s.width, s.height);
   return s.toDataURL('image/jpeg', .88);
 }
 function renderGallery(){
@@ -769,10 +555,12 @@ function toast(msg){
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-/* ================= Старт: ждём шрифты, потом рисуем ================= */
+/* ================= Старт: ждём шрифты и картинки, потом рисуем ================= */
 async function start(){
   const loads = Object.values(FONTS).map(f => document.fonts.load(`${f.w} 40px ${f.css}`, 'АаZz')).concat(document.fonts.load('500 20px Rubik', 'Аа'));
   await Promise.race([Promise.all(loads).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
+  const ok = await Promise.all(TEMPLATES.map(t => prepareTemplate(t).then(() => true, () => false)));
+  for (let i = TEMPLATES.length - 1; i >= 0; i--) if (!ok[i]) TEMPLATES.splice(i, 1);
   TEMPLATES.forEach(t => { t.thumb = thumbFor(t); });
   renderGallery(); renderCollection();
   loadTemplate(TEMPLATES[0], {scroll:false});
