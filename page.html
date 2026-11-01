@@ -110,22 +110,71 @@
     0%,100% { opacity: 1 } 8% { opacity: .75 } 10% { opacity: 1 } 47% { opacity: .9 } 50% { opacity: .6 } 53% { opacity: 1 }
   }
 
+  /* prophecy card: hidden sizer reserves the final height so typing doesn't jump the layout */
+  .prophecy-card {
+    position: relative; width: min(34ch, 100%); margin-top: 4px;
+    padding: 16px 28px;
+    background: linear-gradient(180deg, rgba(43, 22, 72, .78), rgba(12, 9, 24, .85));
+    border: 1px solid rgba(255, 213, 107, .32); border-radius: 14px;
+    box-shadow: 0 0 0 4px rgba(12, 9, 24, .45), 0 0 30px rgba(255, 122, 26, .18), inset 0 0 24px rgba(255, 213, 107, .07);
+  }
+  .prophecy-card::before, .prophecy-card::after {
+    content: "✦"; position: absolute; top: 50%; translate: 0 -50%;
+    color: var(--pumpkin); font-size: .8rem; opacity: .7;
+  }
+  .prophecy-card::before { left: 10px; }
+  .prophecy-card::after { right: 10px; }
+  .prophecy-card.glow { animation: card-glow .9s ease-out; }
+  @keyframes card-glow { 0% { box-shadow: 0 0 0 4px rgba(12, 9, 24, .45), 0 0 60px rgba(255, 170, 60, .55) } }
   .prophecy {
-    min-height: 3.2em; max-width: 30ch; margin: 0;
-    font-size: clamp(1.1rem, 3.6vw, 1.45rem); font-weight: 700; color: var(--glow);
+    display: grid; margin: 0;
+    font-size: clamp(1.05rem, 3.4vw, 1.35rem); font-weight: 700; color: var(--glow);
     text-shadow: 0 0 12px rgba(255, 213, 107, .35); text-wrap: balance;
   }
-  .prophecy.show { animation: reveal .6s ease-out; }
-  @keyframes reveal { from { opacity: 0; transform: translateY(8px); filter: blur(4px) } to { opacity: 1; transform: none; filter: none } }
+  .prophecy > span { grid-area: 1 / 1; }
+  .prophecy .sizer { visibility: hidden; }
+  .prophecy.typing .typed::after {
+    content: "▍"; margin-left: 1px; color: var(--pumpkin);
+    animation: blink .7s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0 } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   .counter {
     position: absolute; z-index: 4;
     top: calc(14px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px));
-    padding: 8px 14px; border-radius: 999px;
-    background: rgba(12, 9, 24, .6); border: 1px solid rgba(155, 224, 90, .35);
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 16px 6px 8px; border-radius: 999px;
+    background: rgba(12, 9, 24, .7); border: 1px solid rgba(155, 224, 90, .4);
+    box-shadow: 0 0 18px rgba(155, 224, 90, .15);
     font-size: .95rem; color: var(--bone);
   }
-  .counter b { color: var(--slime); font-variant-numeric: tabular-nums; font-size: 1.15rem; }
+  .counter svg { width: 28px; display: block; filter: drop-shadow(0 0 6px rgba(155, 224, 90, .5)); }
+  .counter b { display: inline-block; color: var(--slime); font-variant-numeric: tabular-nums; font-size: 1.15rem; }
+  .counter.bump { animation: bump-glow .5s ease-out; }
+  .counter.bump b { animation: bump .35s ease-out; }
+  @keyframes bump { 40% { transform: scale(1.5) } }
+  @keyframes bump-glow { 0% { box-shadow: 0 0 30px rgba(155, 224, 90, .6) } }
+
+  /* cobweb + dangling spider */
+  .web { position: absolute; top: 0; right: 0; width: min(34vw, 170px); color: rgba(239, 230, 216, .3); pointer-events: none; }
+  .web svg { width: 100%; display: block; }
+  .spider {
+    position: absolute; z-index: 1; top: -300px; left: 64%; width: 30px; pointer-events: none;
+    animation: dangle 7s ease-in-out infinite alternate;
+  }
+  .spider::before { content: ""; display: block; width: 1px; height: 304px; margin-inline: auto; background: rgba(239, 230, 216, .35); }
+  .spider svg { width: 100%; display: block; margin-top: -4px; color: var(--shadow); }
+  @keyframes dangle { from { transform: translateY(70px) } to { transform: translateY(150px) } }
+
+  /* falling leaves */
+  .leaf {
+    position: absolute; z-index: 1; top: -40px; left: var(--x); width: var(--s); pointer-events: none;
+    animation: fall var(--t) linear infinite; animation-delay: var(--delay);
+  }
+  .leaf svg { width: 100%; display: block; animation: leaf-sway var(--sw) ease-in-out infinite alternate; }
+  @keyframes fall { to { transform: translateY(calc(100vh + 80px)) rotate(var(--spin)) } }
+  @keyframes leaf-sway { from { transform: translateX(-30px) rotate(-20deg) } to { transform: translateX(30px) rotate(25deg) } }
 
   /* ghosts */
   .ghost {
@@ -133,7 +182,17 @@
     border: 0; background: none; padding: 0;
     animation: rise var(--t, 9s) linear forwards;
   }
-  .ghost svg { width: 100%; display: block; animation: sway 2s ease-in-out infinite alternate; }
+  .ghost svg {
+    width: 100%; display: block; overflow: visible;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 45%, transparent));
+    animation: sway var(--sway, 2s) ease-in-out infinite alternate;
+  }
+  .spark {
+    position: absolute; z-index: 5; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; pointer-events: none;
+    animation: spark .6s ease-out forwards;
+  }
+  @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0 } }
   @keyframes rise { from { transform: translateY(0); opacity: 0 } 10% { opacity: .9 } 85% { opacity: .9 } to { transform: translateY(-110vh); opacity: 0 } }
   @keyframes sway { from { transform: translateX(-14px) rotate(-6deg) } to { transform: translateX(14px) rotate(6deg) } }
   .ghost.poof { animation: poof .45s ease-out forwards; pointer-events: none; }
@@ -160,14 +219,26 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-    .bat { display: none; }
+    .bat, .leaf, .spider { display: none; }
   }
 </style>
 
 <main class="scene" id="scene">
+  <div class="web" id="web" aria-hidden="true"></div>
   <div class="moon" aria-hidden="true"></div>
+  <div class="spider" aria-hidden="true">
+    <svg viewBox="0 0 30 30" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M11 13 L3 7 M11 16 L2 15 M11 18 L4 24 M12 20 L7 28 M19 13 L27 7 M19 16 L28 15 M19 18 L26 24 M18 20 L23 28" fill="none"/>
+      <ellipse cx="15" cy="17" rx="5" ry="6" stroke="none"/>
+      <circle cx="15" cy="10" r="3.4" stroke="none"/>
+      <circle cx="13.6" cy="9.6" r=".9" fill="#ff7a1a" stroke="none"/><circle cx="16.4" cy="9.6" r=".9" fill="#ff7a1a" stroke="none"/>
+    </svg>
+  </div>
 
-  <div class="counter" aria-live="polite">Поймано призраков: <b id="score">0</b></div>
+  <div class="counter" aria-live="polite">
+    <svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 2 C14 2 4 14 4 30 V66 L12 58 L20 66 L30 58 L40 66 L48 58 L56 66 V30 C56 14 46 2 30 2 Z" fill="#9be05a"/><ellipse cx="22" cy="28" rx="4" ry="6" fill="#0c0918"/><ellipse cx="38" cy="28" rx="4" ry="6" fill="#0c0918"/></svg>
+    <span>Поймано: <b id="score">0</b></span>
+  </div>
 
   <section class="stage">
     <h1>Тыква-гадалка</h1>
@@ -189,7 +260,10 @@
       </svg>
     </button>
 
-    <p class="prophecy" id="prophecy" aria-live="polite">Тыква ждёт твоего вопроса…</p>
+    <div class="prophecy-card" id="prophecy-card">
+      <p class="prophecy" id="prophecy" aria-hidden="true"><span class="sizer" id="sizer">Тыква ждёт твоего вопроса…</span><span class="typed" id="typed">Тыква ждёт твоего вопроса…</span></p>
+      <p class="sr-only" id="prophecy-sr" aria-live="polite"></p>
+    </div>
   </section>
 
   <div class="fog" aria-hidden="true"></div>
@@ -262,41 +336,117 @@
   ];
   const pumpkin = document.getElementById('pumpkin');
   const out = document.getElementById('prophecy');
-  let last = -1;
+  const card = document.getElementById('prophecy-card');
+  const sizer = document.getElementById('sizer');
+  const typed = document.getElementById('typed');
+  const sr = document.getElementById('prophecy-sr');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let last = -1, typeTimer;
+  function typeOut(text) {
+    clearInterval(typeTimer);
+    sizer.textContent = text;
+    sr.textContent = text;
+    if (reduceMotion.matches) { typed.textContent = text; return; }
+    let n = 0;
+    typed.textContent = '';
+    out.classList.add('typing');
+    typeTimer = setInterval(() => {
+      typed.textContent = text.slice(0, ++n);
+      if (n >= text.length) { clearInterval(typeTimer); out.classList.remove('typing'); }
+    }, 35);
+  }
   pumpkin.addEventListener('click', () => {
     let i;
     do { i = Math.floor(Math.random() * prophecies.length); } while (i === last);
     last = i;
     pumpkin.classList.remove('shake'); void pumpkin.offsetWidth; pumpkin.classList.add('shake');
-    out.classList.remove('show'); void out.offsetWidth;
-    out.textContent = prophecies[i];
-    out.classList.add('show');
+    card.classList.remove('glow'); void card.offsetWidth; card.classList.add('glow');
+    typeOut(prophecies[i]);
   });
 
-  // ghosts
-  const ghostSvg = '<svg viewBox="0 0 60 70"><path d="M30 2 C14 2 4 14 4 30 V66 L12 58 L20 66 L30 58 L40 66 L48 58 L56 66 V30 C56 14 46 2 30 2 Z" fill="#efe6d8" opacity=".92"/><ellipse cx="22" cy="28" rx="4" ry="6" fill="#0c0918"/><ellipse cx="38" cy="28" rx="4" ry="6" fill="#0c0918"/><ellipse cx="30" cy="42" rx="5" ry="6" fill="#0c0918"/></svg>';
+  // cobweb: spokes from the top-right corner, sagging threads between them
+  (() => {
+    const cx = 120, R = 130, angles = [180, 157.5, 135, 112.5, 90].map(a => a * Math.PI / 180);
+    const pt = (r, a) => [cx + r * Math.cos(a), r * Math.sin(a)].map(v => v.toFixed(1)).join(' ');
+    let d = angles.map(a => `M${cx} 0 L${pt(R, a)}`).join(' ');
+    [22, 46, 72, 100].forEach(r => {
+      d += ` M${pt(r, angles[0])}`;
+      for (let k = 1; k < angles.length; k++) d += ` Q${pt(r * .82, (angles[k - 1] + angles[k]) / 2)} ${pt(r, angles[k])}`;
+    });
+    document.getElementById('web').innerHTML =
+      `<svg viewBox="0 0 120 120"><path d="${d}" fill="none" stroke="currentColor" stroke-width=".8"/></svg>`;
+  })();
+
+  // falling leaves
+  const leafColors = ['#ff7a1a', '#c4480b', '#e0a030', '#8a2a1a'];
+  for (let i = 0; i < 9; i++) {
+    const l = document.createElement('div');
+    l.className = 'leaf';
+    l.style.setProperty('--x', Math.random() * 100 + '%');
+    l.style.setProperty('--s', (12 + Math.random() * 12) + 'px');
+    l.style.setProperty('--t', (10 + Math.random() * 10) + 's');
+    l.style.setProperty('--delay', (-Math.random() * 20) + 's');
+    l.style.setProperty('--sw', (1.5 + Math.random() * 2) + 's');
+    l.style.setProperty('--spin', (Math.random() < .5 ? -1 : 1) * (240 + Math.random() * 360) + 'deg');
+    l.innerHTML = `<svg viewBox="0 0 20 22" fill="${leafColors[i % leafColors.length]}"><path d="M10 1 C16 5 19 11 10 19 C1 11 4 5 10 1 Z"/><path d="M10 4 V21" stroke="rgba(0,0,0,.35)" stroke-width="1"/></svg>`;
+    scene.appendChild(l);
+  }
+
+  // ghosts: several looks, tinted via currentColor
+  const ink = '#0c0918';
+  const body = 'M30 2 C14 2 4 14 4 30 V66 L12 58 L20 66 L30 58 L40 66 L48 58 L56 66 V30 C56 14 46 2 30 2 Z';
+  const ghostLooks = [
+    // classic "ooo"
+    `<path d="${body}"/><ellipse cx="22" cy="28" rx="4" ry="6" fill="${ink}"/><ellipse cx="38" cy="28" rx="4" ry="6" fill="${ink}"/><ellipse cx="30" cy="42" rx="5" ry="6" fill="${ink}"/>`,
+    // happy with blush, wavy hem
+    `<path d="M30 3 C15 3 6 15 6 31 V64 Q12 58 18 64 Q24 70 30 64 Q36 58 42 64 Q48 70 54 64 V31 C54 15 45 3 30 3 Z"/><path d="M18 30 Q22 25 26 30 M34 30 Q38 25 42 30 M25 38 Q30 44 35 38" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="37" rx="3.5" ry="2" fill="#ff8fa3" opacity=".75"/><ellipse cx="44" cy="37" rx="3.5" ry="2" fill="#ff8fa3" opacity=".75"/>`,
+    // arms out, big shiny eyes
+    `<path d="M30 6 C17 6 10 16 10 29 L2 36 Q6 40 10 37 V62 L17 56 L23 63 L30 56 L37 63 L43 56 L50 62 V37 Q54 40 58 36 L50 29 C50 16 43 6 30 6 Z"/><circle cx="23" cy="26" r="5" fill="${ink}"/><circle cx="37" cy="26" r="5" fill="${ink}"/><circle cx="24.6" cy="24.4" r="1.6" fill="#fff"/><circle cx="38.6" cy="24.4" r="1.6" fill="#fff"/><path d="M24 37 Q30 34 36 37 Q30 44 24 37 Z" fill="${ink}"/>`,
+    // cheeky, tongue out
+    `<path d="${body}"/><path d="M17 24 L26 28 L17 31 Z M43 24 L34 28 L43 31 Z" fill="${ink}"/><path d="M21 37 Q30 49 39 37 Z" fill="${ink}"/><path d="M27 41 Q30 51 33 41 Z" fill="#ff6b8a"/>`
+  ];
+  const ghostTints = ['#efe6d8', '#d6f5c0', '#cfe3ff', '#ead8ff'];
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
   const scoreEl = document.getElementById('score');
+  const counter = scoreEl.closest('.counter');
   let score = 0;
   function spawnGhost() {
     if (document.hidden || scene.querySelectorAll('.ghost:not(.poof)').length >= 6) return;
     const g = document.createElement('button');
     g.className = 'ghost';
     g.setAttribute('aria-label', 'Поймать призрака');
-    g.innerHTML = ghostSvg;
+    const tint = pick(ghostTints);
+    g.style.color = tint;
+    g.innerHTML = `<svg viewBox="0 0 60 70" fill="currentColor" fill-opacity=".93">${pick(ghostLooks)}</svg>`;
     const w = scene.clientWidth;
     g.style.left = (Math.random() * (w - 80) + 8) + 'px';
     g.style.top = scene.clientHeight + 'px';
     g.style.setProperty('--t', (7 + Math.random() * 6) + 's');
+    g.style.setProperty('--sway', (1.6 + Math.random() * 1.4) + 's');
     g.style.scale = (0.7 + Math.random() * 0.6).toFixed(2);
     g.addEventListener('animationend', e => { if (e.target === g) g.remove(); });
-    g.addEventListener('click', e => {
+    g.addEventListener('click', () => {
       const m = getComputedStyle(g).transform;
       g.style.setProperty('--pos', m === 'none' ? 'none' : m);
       g.classList.add('poof');
       scoreEl.textContent = ++score;
+      counter.classList.remove('bump'); void counter.offsetWidth; counter.classList.add('bump');
+      // burst from the ghost's centre (works for keyboard activation too)
+      const r = g.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      for (let k = 0; k < 10; k++) {
+        const s = document.createElement('i');
+        const a = k / 10 * Math.PI * 2, dist = 40 + Math.random() * 30;
+        s.className = 'spark';
+        s.style.color = tint;
+        s.style.left = x + 'px'; s.style.top = y + 'px';
+        s.style.setProperty('--dx', Math.cos(a) * dist + 'px');
+        s.style.setProperty('--dy', Math.sin(a) * dist + 'px');
+        scene.appendChild(s);
+        setTimeout(() => s.remove(), 600);
+      }
       const p = document.createElement('span');
       p.className = 'plus'; p.textContent = '+1';
-      p.style.left = e.clientX + 'px'; p.style.top = (e.clientY - 20) + 'px';
+      p.style.left = (x - 12) + 'px'; p.style.top = (y - 30) + 'px';
       scene.appendChild(p);
       setTimeout(() => p.remove(), 800);
     });
