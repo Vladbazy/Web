@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мемотека — редактор мемов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Oswald:wght@700&family=PT+Mono&family=Pacifico&family=Rubik:wght@400;500;700;900&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#gallery">
+      <span class="logo-mark" aria-hidden="true">🗿</span>
+      <span><h1>МЕМОТЕКА</h1><small>любимые мемы, которые можно переделать под себя</small></span>
+    </a>
+    <nav class="links" aria-label="Разделы">
+      <a href="#gallery">Галерея</a>
+      <a href="#editor">Редактор</a>
+      <a href="#collection">Коллекция</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+</header>
+
+<main>
+  <!-- ===== Галерея ===== -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Галерея мемов</h2>
+          <p>Выберите шаблон — и он откроется в редакторе. Все картинки нарисованы кодом на &lt;canvas&gt;.</p>
+        </div>
+        <div class="chips" id="filters" role="group" aria-label="Фильтр по теме">
+          <button class="chip" data-tag="all" aria-pressed="true">Все</button>
+          <button class="chip" data-tag="учёба" aria-pressed="false">Учёба</button>
+          <button class="chip" data-tag="код" aria-pressed="false">Код</button>
+          <button class="chip" data-tag="жизнь" aria-pressed="false">Жизнь</button>
+          <button class="chip" data-tag="liked" aria-pressed="false">♥ Понравилось</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== Редактор ===== -->
+  <section id="editor">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Редактор</h2>
+          <p>Перетаскивайте надписи и стикеры мышкой или пальцем, тяните розовый уголок — чтобы изменить размер.</p>
+        </div>
+        <button class="btn yellow" id="btnRandomMeme">🎲 Случайный мем</button>
+      </div>
+
+      <div class="editor">
+        <div class="stage">
+          <div class="stage-title">
+            <h3 id="memeName">—</h3>
+            <span class="tag" id="memeTag"></span>
+          </div>
+          <div class="canvas-box" id="canvasBox">
+            <canvas id="memeCanvas" width="600" height="600" aria-label="Холст мема"></canvas>
+          </div>
+          <p class="hint">Двойной клик по картинке — новая надпись в этом месте. Колёсико мыши над надписью меняет размер. Delete — удалить, стрелки — сдвинуть. Можно перетащить сюда своё фото.</p>
+          <div class="toolbar">
+            <button class="btn yellow" id="btnAddText">＋ Надпись</button>
+            <button class="btn" id="btnRandomCaption">🎲 Подпись</button>
+            <label class="btn blue" for="fileInput">📷 Своё фото</label>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <button class="btn" id="btnReset">↺ Сбросить</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="box">
+            <h3>🧩 Слои</h3>
+            <div class="layers" id="layers"></div>
+          </div>
+
+          <div class="box">
+            <h3>✏️ Выбранный слой</h3>
+            <p class="empty-note" id="noSel">Нажмите на надпись или стикер на картинке.</p>
+            <fieldset id="layerFields" disabled>
+              <div class="field" id="fText">
+                <label for="layerText">Текст</label>
+                <textarea id="layerText" rows="2"></textarea>
+              </div>
+              <div class="row" id="fFontRow">
+                <div class="field">
+                  <label for="layerFont">Шрифт</label>
+                  <select id="layerFont"></select>
+                </div>
+                <div class="field">
+                  <span class="lbl">Выравнивание</span>
+                  <div class="seg" id="layerAlign">
+                    <button type="button" data-a="left" title="По левому краю">⟸</button>
+                    <button type="button" data-a="center" title="По центру">≡</button>
+                    <button type="button" data-a="right" title="По правому краю">⟹</button>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="layerSize">Размер <output id="oSize"></output></label>
+                  <input type="range" id="layerSize" min="10" max="220">
+                </div>
+                <div class="field">
+                  <label for="layerRot">Поворот <output id="oRot"></output></label>
+                  <input type="range" id="layerRot" min="-45" max="45">
+                </div>
+              </div>
+              <div id="fColors">
+                <div class="row">
+                  <div class="field">
+                    <label for="layerColor">Цвет текста</label>
+                    <input type="color" id="layerColor">
+                  </div>
+                  <div class="field">
+                    <label for="layerStroke">Цвет обводки</label>
+                    <input type="color" id="layerStroke">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="layerStrokeW">Толщина обводки <output id="oStroke"></output></label>
+                  <input type="range" id="layerStrokeW" min="0" max="30">
+                </div>
+                <div class="field">
+                  <label class="toggle" style="align-self:flex-start"><input type="checkbox" id="layerUpper"> ЗАГЛАВНЫЕ БУКВЫ</label>
+                </div>
+              </div>
+              <div class="layer-actions">
+                <button type="button" class="btn sm" id="btnDup">⧉ Копия</button>
+                <button type="button" class="btn sm" id="btnFront">⬆ Наверх</button>
+                <button type="button" class="btn sm pink" id="btnDel">✕ Удалить</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="box">
+            <h3>😎 Стикеры</h3>
+            <div class="stickers" id="stickers"></div>
+          </div>
+
+          <div class="box">
+            <h3>🎨 Картинка</h3>
+            <div class="field">
+              <label for="fBright">Яркость <output id="oBright"></output></label>
+              <input type="range" id="fBright" min="40" max="160" value="100">
+            </div>
+            <div class="field">
+              <label for="fContrast">Контраст <output id="oContrast"></output></label>
+              <input type="range" id="fContrast" min="40" max="200" value="100">
+            </div>
+            <div class="field">
+              <label for="fSat">Насыщенность <output id="oSat"></output></label>
+              <input type="range" id="fSat" min="0" max="250" value="100">
+            </div>
+            <div class="toggles">
+              <label class="toggle"><input type="checkbox" id="fGray"> Ч/Б</label>
+              <label class="toggle"><input type="checkbox" id="fInvert"> Инверсия</label>
+              <label class="toggle"><input type="checkbox" id="fFry"> 🔥 Пережарить</label>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>💾 Готово?</h3>
+            <div class="export-row">
+              <button class="btn pink" id="btnExport">⬇ Скачать PNG</button>
+              <button class="btn" id="btnCopy">📋 Копировать</button>
+              <button class="btn green" id="btnSave">★ В коллекцию</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Коллекция ===== -->
+  <section id="collection">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Моя коллекция</h2>
+          <p>Мемы, которые вы сохранили. Хранятся только в этом браузере.</p>
+        </div>
+      </div>
+      <div class="collection" id="collectionGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Мемотека · лабораторная работа по веб-разработке</span>
+    <span>HTML + CSS + Canvas API, без библиотек</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle">Ваш мем</h3>
+      <button class="btn sm" id="modalClose" aria-label="Закрыть">✕</button>
+    </div>
+    <img id="modalImg" alt="Готовый мем">
+    <p class="hint" id="modalHint">Если скачивание не началось — нажмите на картинку правой кнопкой мыши (или удерживайте палец) и выберите «Сохранить изображение».</p>
+    <div class="modal-actions" id="modalActions">
+      <a class="btn pink" id="modalDownload" download="mem.png">⬇ Скачать ещё раз</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
