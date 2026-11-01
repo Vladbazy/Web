@@ -222,6 +222,34 @@
   .plus.combo { color: var(--glow); text-shadow: 0 0 12px rgba(255, 122, 26, .8); white-space: nowrap; }
   .plus.combo small { font-size: .7em; color: var(--pumpkin); }
 
+  /* ===== boss: dean ghost (trial feature) ===== */
+  .boss {
+    position: absolute; z-index: 4; left: -170px; width: 130px; cursor: crosshair; /* above the title */
+    border: 0; background: none; padding: 0;
+    animation: boss-fly 14s linear forwards;
+  }
+  .boss svg {
+    width: 100%; display: block; overflow: visible;
+    filter: drop-shadow(0 0 18px rgba(170, 140, 255, .75));
+    animation: sway 2.4s ease-in-out infinite alternate;
+  }
+  .boss.hit svg { animation: boss-hit .25s ease-out; }
+  .boss.poof { animation: poof .5s ease-out forwards; pointer-events: none; }
+  .boss .hp {
+    position: absolute; left: 15%; right: 15%; top: -16px; height: 7px; border-radius: 4px; overflow: hidden;
+    background: rgba(12, 9, 24, .75); border: 1px solid rgba(201, 184, 255, .55);
+  }
+  .boss .hp i { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #ff4d6d, #ff7a1a); transition: width .2s; }
+  @keyframes boss-hit { 35% { transform: scale(.88) rotate(-8deg); filter: brightness(1.8) drop-shadow(0 0 24px #fff) } }
+  @keyframes boss-fly {
+    0% { transform: translate(0, 0) }
+    25% { transform: translate(30vw, -30px) }
+    50% { transform: translate(60vw, 25px) }
+    75% { transform: translate(90vw, -20px) }
+    100% { transform: translate(calc(100vw + 340px), 0) }
+  }
+  /* ===== /boss ===== */
+
   /* graveyard + fog */
   .ground { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; color: var(--shadow); }
   .ground svg { width: 100%; height: 26vh; min-height: 140px; display: block; }
@@ -508,27 +536,98 @@
       addScore(points);
       // burst from the ghost's centre (works for keyboard activation too)
       const r = g.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-      const sparks = golden ? 18 : 10;
-      for (let k = 0; k < sparks; k++) {
-        const s = document.createElement('i');
-        const a = k / sparks * Math.PI * 2, dist = (golden ? 60 : 40) + Math.random() * 30;
-        s.className = 'spark';
-        s.style.color = tint;
-        s.style.left = x + 'px'; s.style.top = y + 'px';
-        s.style.setProperty('--dx', Math.cos(a) * dist + 'px');
-        s.style.setProperty('--dy', Math.sin(a) * dist + 'px');
-        scene.appendChild(s);
-        setTimeout(() => s.remove(), 600);
-      }
-      const p = document.createElement('span');
-      p.className = 'plus' + (combo > 1 || golden ? ' combo' : '');
-      p.innerHTML = `+${points}` + (combo > 1 ? ` <small>×${combo}</small>` : '');
-      p.style.left = (x - 12) + 'px'; p.style.top = (y - 30) + 'px';
-      scene.appendChild(p);
-      setTimeout(() => p.remove(), 800);
+      burst(x, y, tint, golden ? 18 : 10, golden ? 60 : 40);
+      floatText(x, y, `+${points}` + (combo > 1 ? ` <small>×${combo}</small>` : ''), combo > 1 || golden);
+      maybeSpawnBoss();
     });
     scene.appendChild(g);
   }
+
+  function burst(x, y, color, count, spread) {
+    for (let k = 0; k < count; k++) {
+      const s = document.createElement('i');
+      const a = k / count * Math.PI * 2, dist = spread + Math.random() * 30;
+      s.className = 'spark';
+      s.style.color = color;
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.setProperty('--dx', Math.cos(a) * dist + 'px');
+      s.style.setProperty('--dy', Math.sin(a) * dist + 'px');
+      scene.appendChild(s);
+      setTimeout(() => s.remove(), 600);
+    }
+  }
+  function floatText(x, y, html, fancy) {
+    const p = document.createElement('span');
+    p.className = 'plus' + (fancy ? ' combo' : '');
+    p.innerHTML = html;
+    p.style.left = (x - 12) + 'px'; p.style.top = (y - 30) + 'px';
+    scene.appendChild(p);
+    setTimeout(() => p.remove(), 800);
+  }
+
+  // ===== boss: dean ghost (trial feature) — appears every BOSS_EVERY points, needs BOSS_HP hits =====
+  const BOSS_EVERY = 30, BOSS_HP = 5, BOSS_REWARD = 20, BOSS_TINT = '#c9b8ff';
+  const bossSvg = `<svg viewBox="0 0 60 82" fill="currentColor">
+    <g transform="translate(0 12)"><path d="${body}" fill-opacity=".93"/></g>
+    <path d="M15 31 L26 34 M45 31 L34 34" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>
+    <g fill="rgba(255,255,255,.18)" stroke="${ink}" stroke-width="2"><circle cx="22" cy="40" r="6"/><circle cx="38" cy="40" r="6"/></g>
+    <path d="M28 40 H32" stroke="${ink}" stroke-width="2"/>
+    <circle cx="22" cy="41" r="2" fill="${ink}"/><circle cx="38" cy="41" r="2" fill="${ink}"/>
+    <path d="M24 54 H36" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M30 0 L57 9 L30 18 L3 9 Z" fill="#1a1230"/><rect x="19" y="11" width="22" height="8" fill="#1a1230"/>
+    <path d="M57 9 V22" stroke="#ffd56b" stroke-width="1.5"/><circle cx="57" cy="23" r="2.2" fill="#ffd56b"/>
+  </svg>`;
+  let nextBoss = BOSS_EVERY, bossActive = false;
+  function maybeSpawnBoss() {
+    if (bossActive || score < nextBoss || reduceMotion.matches) return;
+    bossActive = true;
+    setTimeout(spawnBoss, 2500); // let the rank-up message be read first
+  }
+  function spawnBoss() {
+    const b = document.createElement('button');
+    b.className = 'boss';
+    b.setAttribute('aria-label', `Призрак декана: нажми ${BOSS_HP} раз`);
+    b.style.color = BOSS_TINT;
+    b.style.top = (16 + Math.random() * 22) + '%';
+    b.innerHTML = `<span class="hp"><i></i></span>${bossSvg}`;
+    const bar = b.querySelector('.hp i');
+    let hp = BOSS_HP;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true; b.remove(); bossActive = false; nextBoss = score + BOSS_EVERY;
+    };
+    b.addEventListener('click', () => {
+      if (hp <= 0) return;
+      hp--;
+      bar.style.width = hp / BOSS_HP * 100 + '%';
+      b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+      const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (hp > 0) { burst(x, y, BOSS_TINT, 6, 30); return; }
+      const m = getComputedStyle(b).transform;
+      b.style.setProperty('--pos', m === 'none' ? 'none' : m);
+      b.classList.add('poof');
+      setTimeout(finish, 600); // fallback in case animationend never fires
+      burst(x, y, BOSS_TINT, 26, 80);
+      floatText(x, y, `+${BOSS_REWARD} <small>декан!</small>`, true);
+      addScore(BOSS_REWARD);
+      typeOut('Декан повержен. Автомат по всем предметам. Шутка, пересдача в среду.');
+    });
+    const escape = () => {
+      if (done || b.classList.contains('poof')) return;
+      typeOut('Декан улетел. Но он запомнил твоё лицо.');
+      finish();
+    };
+    b.addEventListener('animationend', e => {
+      if (e.target !== b) return;
+      if (b.classList.contains('poof')) finish(); else escape();
+    });
+    setTimeout(escape, 14200); // same fallback for the fly-away
+    scene.appendChild(b);
+    typeOut(`Из деканата вылетел призрак декана! ${BOSS_HP} попаданий, и он твой.`);
+  }
+  // ===== /boss =====
+
   spawnGhost();
   setInterval(spawnGhost, 1500);
 })();
