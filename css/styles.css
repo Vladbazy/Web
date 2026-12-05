@@ -31,7 +31,10 @@ a:focus-visible {
 }
 
 /* Общие стили всех секций */
-.section { padding: 70px 0; }
+.section {
+  padding: 70px 0;
+  scroll-margin-top: 5rem;
+}
 
 .section__title {
   font-size: 2.2rem;
@@ -138,13 +141,11 @@ a:focus-visible {
   box-shadow: 0 10px 22px rgba(44, 62, 80, .16);
 }
 
-.portfolio__img {                   
-  display: flex;                    
-  align-items: center;
-  justify-content: center;
-  height: 130px;
-  font-size: 3.4rem;
-  background: linear-gradient(135deg, #e0eafc, #cfdef3);
+.portfolio__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
 }
 
 .portfolio__content { padding: 20px 22px 26px; }
@@ -193,11 +194,11 @@ a:focus-visible {
 }
 
 @media (max-width: 767px) {
-  .section { padding: 46px 0; }
+  .section { padding: 46px 0; scroll-margin-top: 8rem; }
   .section__title { font-size: 1.7rem; margin-bottom: 26px; }
 
   .header__container { flex-direction: column; gap: 12px; }
-  .nav__list { flex-direction: column; align-items: center; gap: 10px; }
+  .nav__list { flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
 
   .skills__grid,
   .portfolio__grid { grid-template-columns: 1fr; }
