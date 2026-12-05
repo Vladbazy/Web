@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Портфолио | Студент</title>
+    <title>Владислав Базяк — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <header class="header">
         <div class="container header__container">
-            <div class="logo">Владислав</div>
-            <nav class="nav">
+            <a class="logo" href="#about">Владислав Базяк</a>
+            <nav class="nav" aria-label="Основное меню">
                 <ul class="nav__list">
                     <li class="nav__item"><a href="#about" class="nav__link">Обо мне</a></li>
                     <li class="nav__item"><a href="#skills" class="nav__link">Навыки</a></li>
@@ -22,42 +22,35 @@
     </header>
 
     <main class="main">
-        <section id="about" class="section about">
-            <div class="container">
-                <h2 class="section__title">Обо мне</h2>
-                <p class="about__text">Я студент КемГУ из группы ФИТ-241</p>
-                <p class="about__text">В свободное время стараюсь учиться, но так же играю с друзьями во всякие выживалки</p>
-            </div>
-        </section>
+        <div class="container profile-layout">
+            <section id="about" class="section about" aria-labelledby="about-title">
+                <h1 id="about-title">Владислав<br>Базяк</h1>
+                <p class="about__intro">Студент КемГУ, группа ФИТ-241.</p>
+                <p class="about__text">Занимаюсь учебными проектами: делаю сайты, ботов и мобильные приложения. В свободное время играю с друзьями в игры на выживание.</p>
+            </section>
 
-        <section id="skills" class="section skills">
-            <div class="container">
-                <h2 class="section__title">Навыки</h2>
-                <div class="skills__grid">
-                    <div class="skill__card">
-                        <h3>HTML5 / CSS3</h3>
-                        <div class="skill__bar"><div class="skill__progress" style="width: 67%;"></div></div>
-                        <span>67%</span>
-                    </div>
-                    <div class="skill__card">
-                        <h3>Python / Боты</h3>
-                        <div class="skill__bar"><div class="skill__progress" style="width: 67%;"></div></div>
-                        <span>67%</span>
-                    </div>
-                    <div class="skill__card">
-                        <h3>Git</h3>
-                        <div class="skill__bar"><div class="skill__progress" style="width: 67%;"></div></div>
-                        <span>67%</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+            <section id="skills" class="section skills" aria-labelledby="skills-title">
+                <h2 id="skills-title" class="section__title">Навыки</h2>
+                <dl class="skills__list">
+                    <div><dt>HTML5 / CSS3</dt><dd>67%</dd></div>
+                    <div><dt>Python / Боты</dt><dd>67%</dd></div>
+                    <div><dt>Git</dt><dd>67%</dd></div>
+                </dl>
+            </section>
+        </div>
 
         <section id="portfolio" class="section portfolio">
             <div class="container">
                 <h2 class="section__title">Портфолио</h2>
                 <div class="portfolio__grid">
-                    
+                    <article class="portfolio__card portfolio__card--featured">
+                        <img class="portfolio__img" src="images/moviediary.png" alt="Иллюстрация MovieDiary: на экране телефона каталог с постерами, рядом список просмотра">
+                        <div class="portfolio__content">
+                            <h3>MovieDiary</h3>
+                            <p>MovieDiary — мобильный дневник фильмов и сериалов на React Native и Expo. В приложении можно искать фильмы и сериалы в каталоге, вести списки просмотра и смотреть статистику.</p>
+                        </div>
+                    </article>
+
                     <article class="portfolio__card">
                         <img class="portfolio__img" src="images/movie-bot.png" alt="Окно чата с карточкой фильма и значком избранного">
                         <div class="portfolio__content">
@@ -74,14 +67,6 @@
                         </div>
                     </article>
 
-                    <article class="portfolio__card">
-                        <img class="portfolio__img" src="images/moviediary.png" alt="Иллюстрация MovieDiary: на экране телефона каталог с постерами, рядом список просмотра">
-                        <div class="portfolio__content">
-                            <h3>MovieDiary</h3>
-                            <p>MovieDiary — мобильный дневник фильмов и сериалов на React Native и Expo. В приложении можно искать фильмы и сериалы в каталоге, вести списки просмотра и смотреть статистику.</p>
-                        </div>
-                    </article>
-
                 </div>
             </div>
         </section>
@@ -90,7 +75,7 @@
             <div class="container">
                 <h2 class="section__title">Контакты</h2>
                 <ul class="contacts__list">
-                    <li class="contacts__item">💻 GitHub: <a href="https://github.com/Vladbazy" target="_blank" rel="noopener">github.com/Vladbazy</a></li>
+                    <li class="contacts__item"><a href="https://github.com/Vladbazy" target="_blank" rel="noopener">GitHub / Vladbazy <span aria-hidden="true">↗</span></a></li>
                 </ul>
             </div>
         </section>
@@ -98,10 +83,8 @@
 
     <footer class="footer">
         <div class="container footer__container">
-            <p class="footer__copy">&copy; 2026 Владислав. Все права защищены.</p>
-            <ul class="footer__links">
-                <li><a href="#about">Наверх ↑</a></li>
-            </ul>
+            <p class="footer__copy">&copy; 2026 Владислав Базяк</p>
+            <a href="#about">Наверх <span aria-hidden="true">↑</span></a>
         </div>
     </footer>
 </body>
