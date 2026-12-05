@@ -80,4 +80,70 @@ $(function () {
       $('#about-title')[0].focus({ preventScroll: true });
     });
   });
+
+  loadPortfolio().always(updateActiveSection);
+  initializeSkillsCarousel();
 });
+
+function loadPortfolio() {
+  const $grid = $('.portfolio__grid');
+  const $status = $('.portfolio__status').text('Загружаем проекты…');
+  const showError = () => $status.text('Не удалось загрузить проекты. Обновите страницу, чтобы попробовать снова.');
+
+  return $.getJSON('data/portfolio.json').done(projects => {
+    if (!Array.isArray(projects) || projects.length === 0) {
+      showError();
+      return;
+    }
+
+    const cards = projects.map(project => {
+      const $image = $('<img>', { class: 'portfolio__img', src: project.image, alt: project.alt });
+      const $content = $('<div>', { class: 'portfolio__content' }).append(
+        $('<h3>').text(project.title),
+        $('<p>').text(project.description)
+      );
+
+      return $('<article>', { class: 'portfolio__card' })
+        .toggleClass('portfolio__card--featured', project.featured === true)
+        .append($image, $content);
+    });
+
+    $grid.append(cards);
+    $status.empty();
+  }).fail(showError);
+}
+
+function initializeSkillsCarousel() {
+  const $list = $('#skills-list');
+  const $skills = $list.children();
+  const $controls = $('.skills__controls');
+  const $pause = $controls.find('.skills__pause');
+  let index = 0;
+  let timer;
+  let paused = false;
+
+  function showSkill(step) {
+    index = (index + step + $skills.length) % $skills.length;
+    $skills.prop('hidden', true).eq(index).prop('hidden', false);
+  }
+
+  function scheduleRotation() {
+    clearInterval(timer);
+    if (!paused) timer = setInterval(() => showSkill(1), 4000);
+  }
+
+  $controls.prop('hidden', false);
+  $controls.on('click', '[data-skill-step]', function () {
+    showSkill(Number(this.dataset.skillStep));
+    scheduleRotation();
+  });
+  $pause.on('click', () => {
+    paused = !paused;
+    $pause.text(paused ? 'Продолжить' : 'Пауза');
+    $list.attr('aria-live', paused ? 'polite' : 'off');
+    scheduleRotation();
+  });
+
+  showSkill(0);
+  scheduleRotation();
+}

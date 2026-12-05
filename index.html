@@ -34,43 +34,25 @@
 
             <section id="skills" class="section skills" aria-labelledby="skills-title">
                 <h2 id="skills-title" class="section__title">Навыки</h2>
-                <dl class="skills__list">
+                <dl id="skills-list" class="skills__list">
                     <div><dt>HTML5 / CSS3</dt><dd>67%</dd></div>
                     <div><dt>Python / Боты</dt><dd>67%</dd></div>
                     <div><dt>Git</dt><dd>67%</dd></div>
                 </dl>
+                <div class="skills__controls" hidden>
+                    <button class="button" type="button" data-skill-step="-1" aria-controls="skills-list">Предыдущий</button>
+                    <button class="button" type="button" data-skill-step="1" aria-controls="skills-list">Следующий</button>
+                    <button class="button skills__pause" type="button" aria-controls="skills-list">Пауза</button>
+                </div>
             </section>
         </div>
 
         <section id="portfolio" class="section portfolio">
             <div class="container">
                 <h2 class="section__title">Портфолио</h2>
-                <div class="portfolio__grid">
-                    <article class="portfolio__card portfolio__card--featured">
-                        <img class="portfolio__img" src="images/moviediary.png" alt="Иллюстрация MovieDiary: на экране телефона каталог с постерами, рядом список просмотра">
-                        <div class="portfolio__content">
-                            <h3>MovieDiary</h3>
-                            <p>MovieDiary — мобильный дневник фильмов и сериалов на React Native и Expo. В приложении можно искать фильмы и сериалы в каталоге, вести списки просмотра и смотреть статистику.</p>
-                        </div>
-                    </article>
-
-                    <article class="portfolio__card">
-                        <img class="portfolio__img" src="images/movie-bot.png" alt="Окно чата с карточкой фильма и значком избранного">
-                        <div class="portfolio__content">
-                            <h3>Бот для фильмов в Telegram</h3>
-                            <p>Телеграм-бот, который предоставляет информацию о фильмах. Реализовано краткое описание кинолент и возможность добавлять понравившиеся фильмы в избранное.</p>
-                        </div>
-                    </article>
-
-                    <article class="portfolio__card">
-                        <img class="portfolio__img" src="images/countries.png" alt="Глобус и карточка со сведениями о стране">
-                        <div class="portfolio__content">
-                            <h3>Информация про страны</h3>
-                            <p>Проект (база данных / приложение), который позволяет получать подробную информацию о странах: население, столица, валюта и другие полезные данные.</p>
-                        </div>
-                    </article>
-
-                </div>
+                <div class="portfolio__grid"></div>
+                <p class="portfolio__status" role="status"></p>
+                <noscript>Включите JavaScript, чтобы увидеть проекты.</noscript>
             </div>
         </section>
 

@@ -199,6 +199,21 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.skills__list > div[hidden] {
+  display: none;
+}
+
+.skills__controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-block-start: .75rem;
+}
+
+.portfolio__status {
+  color: var(--muted);
+}
+
 .portfolio > .container,
 .contacts > .container {
   border-top: 1px solid var(--line);
