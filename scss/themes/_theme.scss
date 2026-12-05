@@ -1,0 +1,27 @@
+@use '../utils' as u;
+
+$light: (
+  background: #f8f7f3,
+  surface: #fffefa,
+  text: #252a25,
+  muted: #565e55,
+  line: #d9dcd3,
+  accent: #345e48,
+  on-accent: #fffefa,
+  accent-hover: #2b503d,
+  accent-active: #224332,
+  control-hover: #eff3ec,
+  control-active: #e1ebe1,
+  error: #883a32,
+  backdrop: rgb(37 42 37 / .55),
+);
+
+:root {
+  color-scheme: light;
+  --anchor-offset: #{u.rem(112px)};
+  @include u.theme-variables($light);
+
+  @include u.respond-to(tablet) {
+    --anchor-offset: #{u.rem(72px)};
+  }
+}

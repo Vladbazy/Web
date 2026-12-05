@@ -1,0 +1,18 @@
+@use 'sass:map';
+@use 'tokens';
+
+@mixin respond-to($breakpoint) {
+  @if not map.has-key(tokens.$breakpoints, $breakpoint) {
+    @error 'Unknown breakpoint: #{$breakpoint}.';
+  }
+
+  @media (min-width: map.get(tokens.$breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin theme-variables($palette) {
+  @each $name, $value in $palette {
+    --#{$name}: #{$value};
+  }
+}

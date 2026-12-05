@@ -1,0 +1,11 @@
+{
+  "name": "vladbazy-web",
+  "private": true,
+  "scripts": {
+    "sass:dev": "sass --watch scss/main.scss:dist/css/main.css",
+    "build": "sass --no-source-map --style=compressed scss/main.scss:dist/css/main.css"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}
