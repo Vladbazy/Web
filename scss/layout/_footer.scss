@@ -1,0 +1,17 @@
+@use 'sass:map';
+@use '../utils' as u;
+
+.footer {
+  border-top: u.$line-width solid var(--line);
+  color: var(--muted);
+  font-size: map.get(u.$font-sizes, small);
+
+  &__container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .6rem 1.5rem;
+    padding-block: u.$space-md;
+  }
+}

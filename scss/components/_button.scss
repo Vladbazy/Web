@@ -1,0 +1,52 @@
+@use 'sass:map';
+@use '../utils' as u;
+
+.button {
+  --button-bg: var(--surface);
+  --button-fg: var(--accent);
+  --button-border: var(--line);
+  --button-hover: var(--control-hover);
+  --button-active: var(--control-active);
+
+  padding: .3rem .65rem;
+  border: u.$line-width solid var(--button-border);
+  border-radius: map.get(u.$radii, control);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font: inherit;
+  font-size: map.get(u.$font-sizes, small);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--button-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  &:active:not(:disabled) {
+    background: var(--button-active);
+  }
+
+  &:disabled {
+    opacity: .65;
+    cursor: wait;
+  }
+
+  &--primary {
+    --button-bg: var(--accent);
+    --button-fg: var(--on-accent);
+    --button-border: var(--accent);
+    --button-hover: var(--accent-hover);
+    --button-active: var(--accent-active);
+  }
+
+  &--small {
+    padding: .2rem .5rem;
+    font-size: .8125rem;
+  }
+}

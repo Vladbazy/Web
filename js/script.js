@@ -1,14 +1,15 @@
 $(function () {
-  const $header = $('.header');
-  const $menu = $('#primary-menu');
-  const $menuToggle = $('.nav__toggle');
-  const $links = $menu.find('a');
+  const $header = $('[data-header]');
+  const $menu = $('[data-menu]');
+  const $menuToggle = $('[data-menu-toggle]');
+  const $links = $menu.find('[data-menu-link]');
   const sections = $links.get().map(link => document.getElementById(link.hash.slice(1)));
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let anchoredSection;
 
   $menu.hide();
   $header.addClass('header--interactive');
+  $('[data-navigation]').addClass('nav--dropdown');
   $menuToggle.prop('hidden', false);
 
   function toggleMenu() {
@@ -71,12 +72,12 @@ $(function () {
   updateHeaderOffset();
   markAnchor(location.hash);
 
-  $('.back-to-top').prop('hidden', false).on('click', () => {
+  $('[data-back-to-top]').prop('hidden', false).on('click', () => {
     anchoredSection = null;
     $(document.scrollingElement).stop(true).animate({ scrollTop: 0 }, motion.matches ? 0 : 400, () => {
       history.replaceState(null, '', '#about');
       markAnchor('#about');
-      $('#about-title')[0].focus({ preventScroll: true });
+      $('[data-about-title]')[0].focus({ preventScroll: true });
     });
   });
 
@@ -100,8 +101,8 @@ $(function () {
 });
 
 function loadPortfolio() {
-  const $grid = $('.portfolio__grid');
-  const $status = $('.portfolio__status').text('Загружаем проекты…');
+  const $grid = $('[data-portfolio-grid]');
+  const $status = $('[data-portfolio-status]').text('Загружаем проекты…');
   const showError = () => $status.text('Не удалось загрузить проекты. Обновите страницу, чтобы попробовать снова.');
 
   return $.getJSON('data/portfolio.json').done(projects => {
@@ -111,14 +112,14 @@ function loadPortfolio() {
     }
 
     const cards = projects.map(project => {
-      const $image = $('<img>', { class: 'portfolio__img', src: project.image, alt: project.alt });
-      const $content = $('<div>', { class: 'portfolio__content' }).append(
-        $('<h3>').text(project.title),
-        $('<p>').text(project.description)
+      const $image = $('<img>', { class: 'project-card__image', src: project.image, alt: project.alt });
+      const $content = $('<div>', { class: 'project-card__content' }).append(
+        $('<h3>', { class: 'project-card__title', text: project.title }),
+        $('<p>', { class: 'project-card__description', text: project.description })
       );
 
-      return $('<article>', { class: 'portfolio__card' })
-        .toggleClass('portfolio__card--featured', project.featured === true)
+      return $('<article>', { class: 'project-card' })
+        .toggleClass('project-card--featured', project.featured === true)
         .append($image, $content);
     });
 
@@ -128,10 +129,10 @@ function loadPortfolio() {
 }
 
 function initializeSkillsCarousel() {
-  const $list = $('#skills-list');
+  const $list = $('[data-skills-list]');
   const $skills = $list.children();
-  const $controls = $('.skills__controls');
-  const $pause = $controls.find('.skills__pause');
+  const $controls = $('[data-skills-controls]');
+  const $pause = $controls.find('[data-skills-pause]');
   let index = 0;
   let timer;
   let paused = false;
@@ -163,11 +164,11 @@ function initializeSkillsCarousel() {
 }
 
 function initializeFeedback() {
-  const $dialog = $('.feedback');
+  const $dialog = $('[data-feedback-dialog]');
   const dialog = $dialog[0];
-  const $form = $dialog.find('form');
+  const $form = $dialog.find('[data-feedback-form]');
   const $submit = $form.find('[type="submit"]');
-  const $status = $form.find('.feedback__status');
+  const $status = $form.find('[data-feedback-status]');
   const requiredMessages = {
     'feedback-name': 'Введите имя.',
     'feedback-email': 'Введите email.',
@@ -190,11 +191,11 @@ function initializeFeedback() {
   }
 
   function setStatus(message, error = false) {
-    $status.text(message).toggleClass('feedback__status--error', error);
+    $status.text(message).attr('data-state', error ? 'error' : null);
   }
 
-  $('.feedback-open').prop('hidden', false).on('click', () => dialog.showModal());
-  $dialog.find('.feedback__close').on('click', () => dialog.close());
+  $('[data-feedback-open]').prop('hidden', false).on('click', () => dialog.showModal());
+  $dialog.find('[data-feedback-close]').on('click', () => dialog.close());
   $dialog.on('click', event => {
     if (event.target === dialog) dialog.close();
   });

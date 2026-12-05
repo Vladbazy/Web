@@ -1,0 +1,85 @@
+@use 'sass:map';
+@use '../utils' as u;
+
+.feedback {
+  width: min(u.rem(480px), calc(100% - 2 * u.$space-md));
+  max-height: calc(100% - 2 * u.$space-md);
+  padding: 0;
+  border: u.$line-width solid var(--line);
+  border-radius: map.get(u.$radii, panel);
+  background: var(--surface);
+  color: var(--text);
+
+  &::backdrop {
+    background: var(--backdrop);
+  }
+
+  &__panel {
+    padding: clamp(u.$space-md, 4vw, 1.6rem);
+  }
+
+  &__heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: u.$space-md;
+  }
+
+  &__close {
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  &__form {
+    display: grid;
+    justify-items: start;
+    gap: .85rem;
+  }
+
+  &__field {
+    width: 100%;
+  }
+
+  &__label {
+    display: block;
+    margin-block-end: .25rem;
+    font-weight: 600;
+  }
+
+  &__control {
+    display: block;
+    width: 100%;
+    padding: .45rem .6rem;
+    border: u.$line-width solid var(--line);
+    border-radius: map.get(u.$radii, control);
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--error);
+    }
+
+    &--multiline {
+      resize: vertical;
+    }
+  }
+
+  &__error,
+  &__status[data-state='error'] {
+    color: var(--error);
+  }
+
+  &__error {
+    font-size: map.get(u.$font-sizes, small);
+  }
+
+  &__status:empty {
+    margin-block-start: -.85rem;
+  }
+}

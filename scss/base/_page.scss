@@ -1,0 +1,19 @@
+@use 'sass:map';
+@use '../utils' as u;
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: #{map.get(u.$font-sizes, body)} / 1.6 u.$body-font;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: .22em;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}

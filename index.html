@@ -4,21 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Владислав Базяк — портфолио</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="dist/css/main.css">
     <script src="js/vendor/jquery.min.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 <body>
-    <header class="header">
+    <header class="header" data-header>
         <div class="container header__container">
-            <a class="logo" href="#about">Владислав Базяк</a>
-            <nav class="nav" aria-label="Основное меню">
-                <button class="nav__toggle button" type="button" aria-expanded="false" aria-controls="primary-menu" hidden>Меню <span aria-hidden="true">▾</span></button>
-                <ul id="primary-menu" class="nav__list">
-                    <li class="nav__item"><a href="#about" class="nav__link">Обо мне</a></li>
-                    <li class="nav__item"><a href="#skills" class="nav__link">Навыки</a></li>
-                    <li class="nav__item"><a href="#portfolio" class="nav__link">Портфолио</a></li>
-                    <li class="nav__item"><a href="#contacts" class="nav__link">Контакты</a></li>
+            <a class="header__logo" href="#about">Владислав Базяк</a>
+            <nav class="nav" data-navigation aria-label="Основное меню">
+                <button class="nav__toggle button" data-menu-toggle type="button" aria-expanded="false" aria-controls="primary-menu" hidden>Меню <span aria-hidden="true">▾</span></button>
+                <ul id="primary-menu" class="nav__list" data-menu>
+                    <li class="nav__item"><a href="#about" class="nav__link" data-menu-link>Обо мне</a></li>
+                    <li class="nav__item"><a href="#skills" class="nav__link" data-menu-link>Навыки</a></li>
+                    <li class="nav__item"><a href="#portfolio" class="nav__link" data-menu-link>Портфолио</a></li>
+                    <li class="nav__item"><a href="#contacts" class="nav__link" data-menu-link>Контакты</a></li>
                 </ul>
             </nav>
         </div>
@@ -27,41 +27,41 @@
     <main class="main">
         <div class="container profile-layout">
             <section id="about" class="section about" aria-labelledby="about-title">
-                <h1 id="about-title" tabindex="-1">Владислав<br>Базяк</h1>
+                <h1 id="about-title" class="about__title" data-about-title tabindex="-1">Владислав<br>Базяк</h1>
                 <p class="about__intro">Студент КемГУ, группа ФИТ-241.</p>
                 <p class="about__text">Занимаюсь учебными проектами: делаю сайты, ботов и мобильные приложения. В свободное время играю с друзьями в игры на выживание.</p>
             </section>
 
             <section id="skills" class="section skills" aria-labelledby="skills-title">
                 <h2 id="skills-title" class="section__title">Навыки</h2>
-                <dl id="skills-list" class="skills__list">
-                    <div><dt>HTML5 / CSS3</dt><dd>67%</dd></div>
-                    <div><dt>Python / Боты</dt><dd>67%</dd></div>
-                    <div><dt>Git</dt><dd>67%</dd></div>
+                <dl id="skills-list" class="skills__list" data-skills-list>
+                    <div class="skills__item"><dt>HTML5 / CSS3</dt><dd class="skills__level">67%</dd></div>
+                    <div class="skills__item"><dt>Python / Боты</dt><dd class="skills__level">67%</dd></div>
+                    <div class="skills__item"><dt>Git</dt><dd class="skills__level">67%</dd></div>
                 </dl>
-                <div class="skills__controls" hidden>
+                <div class="skills__controls" data-skills-controls hidden>
                     <button class="button" type="button" data-skill-step="-1" aria-controls="skills-list">Предыдущий</button>
                     <button class="button" type="button" data-skill-step="1" aria-controls="skills-list">Следующий</button>
-                    <button class="button skills__pause" type="button" aria-controls="skills-list">Пауза</button>
+                    <button class="button skills__pause" data-skills-pause type="button" aria-controls="skills-list">Пауза</button>
                 </div>
             </section>
         </div>
 
         <section id="portfolio" class="section portfolio">
-            <div class="container">
+            <div class="container section__content">
                 <h2 class="section__title">Портфолио</h2>
-                <div class="portfolio__grid"></div>
-                <p class="portfolio__status" role="status"></p>
+                <div class="portfolio__grid" data-portfolio-grid></div>
+                <p class="portfolio__status" data-portfolio-status role="status"></p>
                 <noscript>Включите JavaScript, чтобы увидеть проекты.</noscript>
             </div>
         </section>
 
         <section id="contacts" class="section contacts">
-            <div class="container">
+            <div class="container section__content">
                 <h2 class="section__title">Контакты</h2>
                 <ul class="contacts__list">
-                    <li class="contacts__item"><a href="https://github.com/Vladbazy" target="_blank" rel="noopener">GitHub / Vladbazy <span aria-hidden="true">↗</span></a></li>
-                    <li class="contacts__item"><button class="button button--primary feedback-open" type="button" aria-haspopup="dialog" hidden>Написать мне</button></li>
+                    <li class="contacts__item"><a class="contacts__link" href="https://github.com/Vladbazy" target="_blank" rel="noopener">GitHub / Vladbazy <span aria-hidden="true">↗</span></a></li>
+                    <li class="contacts__item"><button class="button button--primary" data-feedback-open type="button" aria-haspopup="dialog" hidden>Написать мне</button></li>
                 </ul>
             </div>
         </section>
@@ -70,34 +70,34 @@
     <footer class="footer">
         <div class="container footer__container">
             <p class="footer__copy">&copy; 2026 Владислав Базяк</p>
-            <button class="button back-to-top" type="button" hidden>Вверх <span aria-hidden="true">↑</span></button>
+            <button class="button" data-back-to-top type="button" hidden>Вверх <span aria-hidden="true">↑</span></button>
         </div>
     </footer>
 
-    <dialog class="feedback" aria-labelledby="feedback-title">
+    <dialog class="feedback" data-feedback-dialog aria-labelledby="feedback-title">
         <div class="feedback__panel">
             <div class="feedback__heading">
                 <h2 id="feedback-title" class="section__title">Написать мне</h2>
-                <button class="button feedback__close" type="button" aria-label="Закрыть окно">×</button>
+                <button class="button button--small feedback__close" data-feedback-close type="button" aria-label="Закрыть окно">×</button>
             </div>
-            <form class="feedback__form" method="dialog" novalidate>
+            <form class="feedback__form" data-feedback-form method="dialog" novalidate>
                 <div class="feedback__field">
-                    <label for="feedback-name">Имя</label>
-                    <input id="feedback-name" type="text" autocomplete="name" aria-describedby="feedback-name-error" required autofocus>
+                    <label class="feedback__label" for="feedback-name">Имя</label>
+                    <input id="feedback-name" class="feedback__control" type="text" autocomplete="name" aria-describedby="feedback-name-error" required autofocus>
                     <p id="feedback-name-error" class="feedback__error" aria-live="polite"></p>
                 </div>
                 <div class="feedback__field">
-                    <label for="feedback-email">Email</label>
-                    <input id="feedback-email" type="email" autocomplete="email" aria-describedby="feedback-email-error" required>
+                    <label class="feedback__label" for="feedback-email">Email</label>
+                    <input id="feedback-email" class="feedback__control" type="email" autocomplete="email" aria-describedby="feedback-email-error" required>
                     <p id="feedback-email-error" class="feedback__error" aria-live="polite"></p>
                 </div>
                 <div class="feedback__field">
-                    <label for="feedback-message">Сообщение</label>
-                    <textarea id="feedback-message" rows="4" aria-describedby="feedback-message-error" required></textarea>
+                    <label class="feedback__label" for="feedback-message">Сообщение</label>
+                    <textarea id="feedback-message" class="feedback__control feedback__control--multiline" rows="4" aria-describedby="feedback-message-error" required></textarea>
                     <p id="feedback-message-error" class="feedback__error" aria-live="polite"></p>
                 </div>
                 <button class="button button--primary" type="submit">Отправить</button>
-                <p class="feedback__status" role="status"></p>
+                <p class="feedback__status" data-feedback-status role="status"></p>
             </form>
         </div>
     </dialog>

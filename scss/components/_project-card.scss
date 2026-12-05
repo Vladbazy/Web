@@ -1,0 +1,79 @@
+@use 'sass:map';
+@use '../utils' as u;
+
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, .38fr) minmax(0, 1fr);
+  align-items: start;
+  gap: .85rem;
+  padding-block-start: 1.15rem;
+  border-top: u.$line-width solid var(--line);
+
+  @include u.respond-to(tablet) {
+    grid-template-columns: u.rem(144px) minmax(0, 1fr);
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: map.get(u.$radii, image);
+  }
+
+  &__title {
+    margin-block-end: u.$space-xs;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  &__description {
+    color: var(--muted);
+    font-size: map.get(u.$font-sizes, compact);
+  }
+
+  &--featured {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    background: var(--surface);
+    border: u.$line-width solid var(--line);
+    border-radius: map.get(u.$radii, panel);
+    overflow: hidden;
+
+    @include u.respond-to(tablet) {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    @include u.respond-to(desktop) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &--featured .project-card__image {
+    border-radius: 0;
+
+    @include u.respond-to(tablet) {
+      height: 100%;
+    }
+  }
+
+  &--featured .project-card__content {
+    align-self: center;
+    padding: clamp(1.1rem, 3.3vw, 2.25rem);
+  }
+
+  &--featured .project-card__title {
+    color: var(--accent);
+    font-family: u.$heading-font;
+    font-size: clamp(1.95rem, 4vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -.04em;
+  }
+
+  &--featured .project-card__description {
+    max-width: 45ch;
+    font-size: map.get(u.$font-sizes, body);
+  }
+}
