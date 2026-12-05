@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Владислав Базяк — портфолио</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__container">
+            <a class="logo" href="#about">Владислав Базяк</a>
+            <nav class="nav" aria-label="Основное меню">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#about" class="nav__link">Обо мне</a></li>
+                    <li class="nav__item"><a href="#skills" class="nav__link">Навыки</a></li>
+                    <li class="nav__item"><a href="#portfolio" class="nav__link">Портфолио</a></li>
+                    <li class="nav__item"><a href="#contacts" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container profile-layout">
+            <section id="about" class="section about" aria-labelledby="about-title">
+                <h1 id="about-title">Владислав<br>Базяк</h1>
+                <p class="about__intro">Студент КемГУ, группа ФИТ-241.</p>
+                <p class="about__text">Занимаюсь учебными проектами: делаю сайты, ботов и мобильные приложения. В свободное время играю с друзьями в игры на выживание.</p>
+            </section>
+
+            <section id="skills" class="section skills" aria-labelledby="skills-title">
+                <h2 id="skills-title" class="section__title">Навыки</h2>
+                <dl class="skills__list">
+                    <div><dt>HTML5 / CSS3</dt><dd>67%</dd></div>
+                    <div><dt>Python / Боты</dt><dd>67%</dd></div>
+                    <div><dt>Git</dt><dd>67%</dd></div>
+                </dl>
+            </section>
+        </div>
+
+        <section id="portfolio" class="section portfolio">
+            <div class="container">
+                <h2 class="section__title">Портфолио</h2>
+                <div class="portfolio__grid">
+                    <article class="portfolio__card portfolio__card--featured">
+                        <img class="portfolio__img" src="images/moviediary.png" alt="Иллюстрация MovieDiary: на экране телефона каталог с постерами, рядом список просмотра">
+                        <div class="portfolio__content">
+                            <h3>MovieDiary</h3>
+                            <p>MovieDiary — мобильный дневник фильмов и сериалов на React Native и Expo. В приложении можно искать фильмы и сериалы в каталоге, вести списки просмотра и смотреть статистику.</p>
+                        </div>
+                    </article>
+
+                    <article class="portfolio__card">
+                        <img class="portfolio__img" src="images/movie-bot.png" alt="Окно чата с карточкой фильма и значком избранного">
+                        <div class="portfolio__content">
+                            <h3>Бот для фильмов в Telegram</h3>
+                            <p>Телеграм-бот, который предоставляет информацию о фильмах. Реализовано краткое описание кинолент и возможность добавлять понравившиеся фильмы в избранное.</p>
+                        </div>
+                    </article>
+
+                    <article class="portfolio__card">
+                        <img class="portfolio__img" src="images/countries.png" alt="Глобус и карточка со сведениями о стране">
+                        <div class="portfolio__content">
+                            <h3>Информация про страны</h3>
+                            <p>Проект (база данных / приложение), который позволяет получать подробную информацию о странах: население, столица, валюта и другие полезные данные.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="section contacts">
+            <div class="container">
+                <h2 class="section__title">Контакты</h2>
+                <ul class="contacts__list">
+                    <li class="contacts__item"><a href="https://github.com/Vladbazy" target="_blank" rel="noopener">GitHub / Vladbazy <span aria-hidden="true">↗</span></a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <p class="footer__copy">&copy; 2026 Владислав Базяк</p>
+            <a href="#about">Наверх <span aria-hidden="true">↑</span></a>
+        </div>
+    </footer>
+</body>
+</html>
