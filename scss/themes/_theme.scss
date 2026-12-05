@@ -16,6 +16,22 @@ $light: (
   backdrop: rgb(37 42 37 / .55),
 );
 
+$dark: (
+  background: #191e1a,
+  surface: #232b25,
+  text: #edf1e9,
+  muted: #b9c5b8,
+  line: #48564b,
+  accent: #a6cfb2,
+  on-accent: #16241b,
+  accent-hover: #b8dfc4,
+  accent-active: #91be9f,
+  control-hover: #303e34,
+  control-active: #3a4d40,
+  error: #ffada2,
+  backdrop: rgb(0 0 0 / .68),
+);
+
 :root {
   color-scheme: light;
   --anchor-offset: #{u.rem(112px)};
@@ -24,4 +40,9 @@ $light: (
   @include u.respond-to(tablet) {
     --anchor-offset: #{u.rem(72px)};
   }
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  @include u.theme-variables($dark);
 }

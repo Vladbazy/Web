@@ -1,4 +1,6 @@
 $(function () {
+  initializeTheme();
+
   const $header = $('[data-header]');
   const $menu = $('[data-menu]');
   const $menuToggle = $('[data-menu-toggle]');
@@ -99,6 +101,36 @@ $(function () {
   initializeSkillsCarousel();
   initializeFeedback();
 });
+
+function initializeTheme() {
+  const $root = $(document.documentElement);
+  const $toggle = $('[data-theme-toggle]');
+  const storageKey = 'vladbazy-web-theme';
+  let theme = 'light';
+
+  try {
+    if (localStorage.getItem(storageKey) === 'dark') theme = 'dark';
+  } catch {
+    // Use the light theme when storage is unavailable.
+  }
+
+  function applyTheme() {
+    $root.attr('data-theme', theme);
+    $toggle.attr('aria-pressed', String(theme === 'dark'));
+  }
+
+  applyTheme();
+  $toggle.prop('hidden', false).on('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+
+    try {
+      localStorage.setItem(storageKey, theme);
+    } catch {
+      // The current page can still change theme without storage.
+    }
+  });
+}
 
 function loadPortfolio() {
   const $grid = $('[data-portfolio-grid]');

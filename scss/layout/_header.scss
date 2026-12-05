@@ -27,6 +27,17 @@
     align-items: center;
   }
 
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: u.$space-xs;
+  }
+
+  &__theme-toggle[aria-pressed='true'] {
+    border-color: var(--accent);
+  }
+
   &__logo {
     color: var(--text);
     font-family: u.$heading-font;

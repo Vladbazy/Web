@@ -12,15 +12,18 @@
     <header class="header" data-header>
         <div class="container header__container">
             <a class="header__logo" href="#about">Владислав Базяк</a>
-            <nav class="nav" data-navigation aria-label="Основное меню">
-                <button class="nav__toggle button" data-menu-toggle type="button" aria-expanded="false" aria-controls="primary-menu" hidden>Меню <span aria-hidden="true">▾</span></button>
-                <ul id="primary-menu" class="nav__list" data-menu>
-                    <li class="nav__item"><a href="#about" class="nav__link" data-menu-link>Обо мне</a></li>
-                    <li class="nav__item"><a href="#skills" class="nav__link" data-menu-link>Навыки</a></li>
-                    <li class="nav__item"><a href="#portfolio" class="nav__link" data-menu-link>Портфолио</a></li>
-                    <li class="nav__item"><a href="#contacts" class="nav__link" data-menu-link>Контакты</a></li>
-                </ul>
-            </nav>
+            <div class="header__actions">
+                <button class="button button--small header__theme-toggle" data-theme-toggle type="button" aria-label="Тема: тёмная" aria-pressed="false" hidden>Тема</button>
+                <nav class="nav" data-navigation aria-label="Основное меню">
+                    <button class="nav__toggle button" data-menu-toggle type="button" aria-expanded="false" aria-controls="primary-menu" hidden>Меню <span aria-hidden="true">▾</span></button>
+                    <ul id="primary-menu" class="nav__list" data-menu>
+                        <li class="nav__item"><a href="#about" class="nav__link" data-menu-link>Обо мне</a></li>
+                        <li class="nav__item"><a href="#skills" class="nav__link" data-menu-link>Навыки</a></li>
+                        <li class="nav__item"><a href="#portfolio" class="nav__link" data-menu-link>Портфолио</a></li>
+                        <li class="nav__item"><a href="#contacts" class="nav__link" data-menu-link>Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
         </div>
     </header>
 
