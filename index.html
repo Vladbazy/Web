@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Владислав Базяк — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/vendor/jquery.min.js" defer></script>
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     <header class="header">
         <div class="container header__container">
             <a class="logo" href="#about">Владислав Базяк</a>
             <nav class="nav" aria-label="Основное меню">
-                <ul class="nav__list">
+                <button class="nav__toggle button" type="button" aria-expanded="false" aria-controls="primary-menu" hidden>Меню <span aria-hidden="true">▾</span></button>
+                <ul id="primary-menu" class="nav__list">
                     <li class="nav__item"><a href="#about" class="nav__link">Обо мне</a></li>
                     <li class="nav__item"><a href="#skills" class="nav__link">Навыки</a></li>
                     <li class="nav__item"><a href="#portfolio" class="nav__link">Портфолио</a></li>
@@ -24,7 +27,7 @@
     <main class="main">
         <div class="container profile-layout">
             <section id="about" class="section about" aria-labelledby="about-title">
-                <h1 id="about-title">Владислав<br>Базяк</h1>
+                <h1 id="about-title" tabindex="-1">Владислав<br>Базяк</h1>
                 <p class="about__intro">Студент КемГУ, группа ФИТ-241.</p>
                 <p class="about__text">Занимаюсь учебными проектами: делаю сайты, ботов и мобильные приложения. В свободное время играю с друзьями в игры на выживание.</p>
             </section>
@@ -84,7 +87,7 @@
     <footer class="footer">
         <div class="container footer__container">
             <p class="footer__copy">&copy; 2026 Владислав Базяк</p>
-            <a href="#about">Наверх <span aria-hidden="true">↑</span></a>
+            <a class="back-to-top" href="#about">Вверх <span aria-hidden="true">↑</span></a>
         </div>
     </footer>
 </body>
