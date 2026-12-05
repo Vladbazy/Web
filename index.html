@@ -61,6 +61,7 @@
                 <h2 class="section__title">Контакты</h2>
                 <ul class="contacts__list">
                     <li class="contacts__item"><a href="https://github.com/Vladbazy" target="_blank" rel="noopener">GitHub / Vladbazy <span aria-hidden="true">↗</span></a></li>
+                    <li class="contacts__item"><button class="button button--primary feedback-open" type="button" aria-haspopup="dialog" hidden>Написать мне</button></li>
                 </ul>
             </div>
         </section>
@@ -69,8 +70,36 @@
     <footer class="footer">
         <div class="container footer__container">
             <p class="footer__copy">&copy; 2026 Владислав Базяк</p>
-            <a class="back-to-top" href="#about">Вверх <span aria-hidden="true">↑</span></a>
+            <button class="button back-to-top" type="button" hidden>Вверх <span aria-hidden="true">↑</span></button>
         </div>
     </footer>
+
+    <dialog class="feedback" aria-labelledby="feedback-title">
+        <div class="feedback__panel">
+            <div class="feedback__heading">
+                <h2 id="feedback-title" class="section__title">Написать мне</h2>
+                <button class="button feedback__close" type="button" aria-label="Закрыть окно">×</button>
+            </div>
+            <form class="feedback__form" method="dialog" novalidate>
+                <div class="feedback__field">
+                    <label for="feedback-name">Имя</label>
+                    <input id="feedback-name" type="text" autocomplete="name" aria-describedby="feedback-name-error" required autofocus>
+                    <p id="feedback-name-error" class="feedback__error" aria-live="polite"></p>
+                </div>
+                <div class="feedback__field">
+                    <label for="feedback-email">Email</label>
+                    <input id="feedback-email" type="email" autocomplete="email" aria-describedby="feedback-email-error" required>
+                    <p id="feedback-email-error" class="feedback__error" aria-live="polite"></p>
+                </div>
+                <div class="feedback__field">
+                    <label for="feedback-message">Сообщение</label>
+                    <textarea id="feedback-message" rows="4" aria-describedby="feedback-message-error" required></textarea>
+                    <p id="feedback-message-error" class="feedback__error" aria-live="polite"></p>
+                </div>
+                <button class="button button--primary" type="submit">Отправить</button>
+                <p class="feedback__status" role="status"></p>
+            </form>
+        </div>
+    </dialog>
 </body>
 </html>

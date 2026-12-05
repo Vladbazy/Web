@@ -71,8 +71,7 @@ $(function () {
   updateHeaderOffset();
   markAnchor(location.hash);
 
-  $('.back-to-top').on('click', event => {
-    event.preventDefault();
+  $('.back-to-top').prop('hidden', false).on('click', () => {
     anchoredSection = null;
     $(document.scrollingElement).stop(true).animate({ scrollTop: 0 }, motion.matches ? 0 : 400, () => {
       history.replaceState(null, '', '#about');
@@ -81,8 +80,23 @@ $(function () {
     });
   });
 
-  loadPortfolio().always(updateActiveSection);
+  const initialHash = location.hash;
+  let userInteracted = false;
+  $(window).one('wheel.portfolio touchmove.portfolio pointerdown.portfolio keydown.portfolio', () => {
+    userInteracted = true;
+  });
+
+  loadPortfolio().always(() => {
+    $(window).off('.portfolio');
+    const section = anchoredSection?.section || (!userInteracted && sections.find(section => '#' + section.id === initialHash));
+    if (section) {
+      section.scrollIntoView();
+      markAnchor('#' + section.id);
+    }
+    updateActiveSection();
+  });
   initializeSkillsCarousel();
+  initializeFeedback();
 });
 
 function loadPortfolio() {
@@ -146,4 +160,74 @@ function initializeSkillsCarousel() {
 
   showSkill(0);
   scheduleRotation();
+}
+
+function initializeFeedback() {
+  const $dialog = $('.feedback');
+  const dialog = $dialog[0];
+  const $form = $dialog.find('form');
+  const $submit = $form.find('[type="submit"]');
+  const $status = $form.find('.feedback__status');
+  const requiredMessages = {
+    'feedback-name': 'Введите имя.',
+    'feedback-email': 'Введите email.',
+    'feedback-message': 'Введите сообщение.'
+  };
+
+  function validateField(field) {
+    const value = field.value.trim();
+    let message = '';
+
+    if (!value) {
+      message = requiredMessages[field.id];
+    } else if (field.type === 'email' && (field.validity.typeMismatch || !/@[^@]+\.[^@]+$/.test(value))) {
+      message = 'Введите email в формате name@example.com.';
+    }
+
+    $('#' + field.id + '-error').text(message);
+    $(field).attr('aria-invalid', String(Boolean(message)));
+    return !message;
+  }
+
+  function setStatus(message, error = false) {
+    $status.text(message).toggleClass('feedback__status--error', error);
+  }
+
+  $('.feedback-open').prop('hidden', false).on('click', () => dialog.showModal());
+  $dialog.find('.feedback__close').on('click', () => dialog.close());
+  $dialog.on('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  $form.on('input', '[required][aria-invalid="true"]', function () {
+    validateField(this);
+  });
+
+  $form.on('submit', event => {
+    event.preventDefault();
+    if ($submit.prop('disabled')) return;
+
+    const fields = $form.find('[required]').get();
+    const firstInvalid = fields.filter(field => !validateField(field))[0];
+    if (firstInvalid) {
+      setStatus('');
+      firstInvalid.focus();
+      return;
+    }
+
+    setStatus('Отправка…');
+    $submit.prop('disabled', true).text('Отправка…');
+
+    $.ajax({ url: 'data/feedback.json', method: 'GET', dataType: 'json', timeout: 10000 })
+      .done(response => {
+        if (response?.success === true) {
+          $form[0].reset();
+          fields.forEach(field => field.removeAttribute('aria-invalid'));
+          setStatus(response.message || 'Тестовая отправка выполнена.');
+        } else {
+          setStatus('Тестовый сервер вернул ошибку. Попробуйте снова.', true);
+        }
+      })
+      .fail(() => setStatus('Не удалось выполнить тестовую отправку. Попробуйте снова.', true))
+      .always(() => $submit.prop('disabled', false).text('Отправить'));
+  });
 }

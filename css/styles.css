@@ -121,6 +121,17 @@ button:focus-visible {
   border-color: var(--accent);
 }
 
+.button--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
 .header--interactive .header__container {
   flex-direction: row;
   align-items: center;
@@ -287,6 +298,97 @@ button:focus-visible {
 
 .contacts__item a {
   font-weight: 600;
+}
+
+.contacts__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+}
+
+.feedback {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.feedback::backdrop {
+  background: rgb(37 42 37 / .55);
+}
+
+.feedback__panel {
+  padding: clamp(1rem, 4vw, 1.6rem);
+}
+
+.feedback__heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.feedback__close {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.feedback__form {
+  display: grid;
+  justify-items: start;
+  gap: .85rem;
+}
+
+.feedback__field {
+  width: 100%;
+}
+
+.feedback__field label {
+  display: block;
+  margin-block-end: .25rem;
+  font-weight: 600;
+}
+
+.feedback__field input,
+.feedback__field textarea {
+  display: block;
+  width: 100%;
+  padding: .45rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.feedback__field textarea {
+  resize: vertical;
+}
+
+.feedback__field :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.feedback__field [aria-invalid="true"] {
+  border-color: #883a32;
+}
+
+.feedback__error,
+.feedback__status--error {
+  color: #883a32;
+}
+
+.feedback__error {
+  font-size: .875rem;
+}
+
+.feedback__status:empty {
+  margin-block-start: -.85rem;
 }
 
 .footer {
