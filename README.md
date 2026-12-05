@@ -12,4 +12,4 @@
 | --- | --- |
 | Бот для фильмов в Telegram | `images/movie-bot.png` |
 | Информация про страны | `images/countries.png` |
-| Лабораторная работа №1 | `images/lab1.png` |
+| MovieDiary | `images/moviediary.png` |
