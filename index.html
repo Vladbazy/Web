@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Владислав Базяк — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/vendor/jquery.min.js" defer></script>
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     <header class="header">
         <div class="container header__container">
             <a class="logo" href="#about">Владислав Базяк</a>
             <nav class="nav" aria-label="Основное меню">
-                <ul class="nav__list">
+                <button class="nav__toggle button" type="button" aria-expanded="false" aria-controls="primary-menu" hidden>Меню <span aria-hidden="true">▾</span></button>
+                <ul id="primary-menu" class="nav__list">
                     <li class="nav__item"><a href="#about" class="nav__link">Обо мне</a></li>
                     <li class="nav__item"><a href="#skills" class="nav__link">Навыки</a></li>
                     <li class="nav__item"><a href="#portfolio" class="nav__link">Портфолио</a></li>
@@ -24,50 +27,32 @@
     <main class="main">
         <div class="container profile-layout">
             <section id="about" class="section about" aria-labelledby="about-title">
-                <h1 id="about-title">Владислав<br>Базяк</h1>
+                <h1 id="about-title" tabindex="-1">Владислав<br>Базяк</h1>
                 <p class="about__intro">Студент КемГУ, группа ФИТ-241.</p>
                 <p class="about__text">Занимаюсь учебными проектами: делаю сайты, ботов и мобильные приложения. В свободное время играю с друзьями в игры на выживание.</p>
             </section>
 
             <section id="skills" class="section skills" aria-labelledby="skills-title">
                 <h2 id="skills-title" class="section__title">Навыки</h2>
-                <dl class="skills__list">
+                <dl id="skills-list" class="skills__list">
                     <div><dt>HTML5 / CSS3</dt><dd>67%</dd></div>
                     <div><dt>Python / Боты</dt><dd>67%</dd></div>
                     <div><dt>Git</dt><dd>67%</dd></div>
                 </dl>
+                <div class="skills__controls" hidden>
+                    <button class="button" type="button" data-skill-step="-1" aria-controls="skills-list">Предыдущий</button>
+                    <button class="button" type="button" data-skill-step="1" aria-controls="skills-list">Следующий</button>
+                    <button class="button skills__pause" type="button" aria-controls="skills-list">Пауза</button>
+                </div>
             </section>
         </div>
 
         <section id="portfolio" class="section portfolio">
             <div class="container">
                 <h2 class="section__title">Портфолио</h2>
-                <div class="portfolio__grid">
-                    <article class="portfolio__card portfolio__card--featured">
-                        <img class="portfolio__img" src="images/moviediary.png" alt="Иллюстрация MovieDiary: на экране телефона каталог с постерами, рядом список просмотра">
-                        <div class="portfolio__content">
-                            <h3>MovieDiary</h3>
-                            <p>MovieDiary — мобильный дневник фильмов и сериалов на React Native и Expo. В приложении можно искать фильмы и сериалы в каталоге, вести списки просмотра и смотреть статистику.</p>
-                        </div>
-                    </article>
-
-                    <article class="portfolio__card">
-                        <img class="portfolio__img" src="images/movie-bot.png" alt="Окно чата с карточкой фильма и значком избранного">
-                        <div class="portfolio__content">
-                            <h3>Бот для фильмов в Telegram</h3>
-                            <p>Телеграм-бот, который предоставляет информацию о фильмах. Реализовано краткое описание кинолент и возможность добавлять понравившиеся фильмы в избранное.</p>
-                        </div>
-                    </article>
-
-                    <article class="portfolio__card">
-                        <img class="portfolio__img" src="images/countries.png" alt="Глобус и карточка со сведениями о стране">
-                        <div class="portfolio__content">
-                            <h3>Информация про страны</h3>
-                            <p>Проект (база данных / приложение), который позволяет получать подробную информацию о странах: население, столица, валюта и другие полезные данные.</p>
-                        </div>
-                    </article>
-
-                </div>
+                <div class="portfolio__grid"></div>
+                <p class="portfolio__status" role="status"></p>
+                <noscript>Включите JavaScript, чтобы увидеть проекты.</noscript>
             </div>
         </section>
 
@@ -76,6 +61,7 @@
                 <h2 class="section__title">Контакты</h2>
                 <ul class="contacts__list">
                     <li class="contacts__item"><a href="https://github.com/Vladbazy" target="_blank" rel="noopener">GitHub / Vladbazy <span aria-hidden="true">↗</span></a></li>
+                    <li class="contacts__item"><button class="button button--primary feedback-open" type="button" aria-haspopup="dialog" hidden>Написать мне</button></li>
                 </ul>
             </div>
         </section>
@@ -84,8 +70,36 @@
     <footer class="footer">
         <div class="container footer__container">
             <p class="footer__copy">&copy; 2026 Владислав Базяк</p>
-            <a href="#about">Наверх <span aria-hidden="true">↑</span></a>
+            <button class="button back-to-top" type="button" hidden>Вверх <span aria-hidden="true">↑</span></button>
         </div>
     </footer>
+
+    <dialog class="feedback" aria-labelledby="feedback-title">
+        <div class="feedback__panel">
+            <div class="feedback__heading">
+                <h2 id="feedback-title" class="section__title">Написать мне</h2>
+                <button class="button feedback__close" type="button" aria-label="Закрыть окно">×</button>
+            </div>
+            <form class="feedback__form" method="dialog" novalidate>
+                <div class="feedback__field">
+                    <label for="feedback-name">Имя</label>
+                    <input id="feedback-name" type="text" autocomplete="name" aria-describedby="feedback-name-error" required autofocus>
+                    <p id="feedback-name-error" class="feedback__error" aria-live="polite"></p>
+                </div>
+                <div class="feedback__field">
+                    <label for="feedback-email">Email</label>
+                    <input id="feedback-email" type="email" autocomplete="email" aria-describedby="feedback-email-error" required>
+                    <p id="feedback-email-error" class="feedback__error" aria-live="polite"></p>
+                </div>
+                <div class="feedback__field">
+                    <label for="feedback-message">Сообщение</label>
+                    <textarea id="feedback-message" rows="4" aria-describedby="feedback-message-error" required></textarea>
+                    <p id="feedback-message-error" class="feedback__error" aria-live="polite"></p>
+                </div>
+                <button class="button button--primary" type="submit">Отправить</button>
+                <p class="feedback__status" role="status"></p>
+            </form>
+        </div>
+    </dialog>
 </body>
 </html>
