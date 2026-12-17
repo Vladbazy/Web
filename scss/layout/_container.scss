@@ -1,0 +1,14 @@
+@use '../utils' as u;
+
+.container {
+  width: min(u.$content-width, calc(100% - 2 * u.$space-lg));
+  margin-inline: auto;
+
+  @include u.respond-to(mobile) {
+    width: min(u.$content-width, calc(100% - 2 * u.rem(24px)));
+  }
+
+  @include u.respond-to(tablet) {
+    width: min(u.$content-width, calc(100% - 2 * u.$space-xl));
+  }
+}

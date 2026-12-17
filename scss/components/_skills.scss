@@ -1,0 +1,32 @@
+@use '../utils' as u;
+
+.skills {
+  &__list {
+    border-top: u.$line-width solid var(--line);
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    gap: u.$space-md;
+    padding-block: .55rem;
+    border-bottom: u.$line-width solid var(--line);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__level {
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__controls:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: u.$space-xs;
+    margin-block-start: u.$space-sm;
+  }
+}

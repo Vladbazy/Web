@@ -1,0 +1,17 @@
+@use '../utils' as u;
+
+.portfolio {
+  &__status {
+    color: var(--muted);
+  }
+
+  &__grid {
+    display: grid;
+    gap: 1.25rem;
+
+    @include u.respond-to(desktop) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem u.$space-xl;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+@use 'functions' as f;
+
+$breakpoints: (
+  mobile: 480px,
+  tablet: 768px,
+  desktop: 1024px,
+);
+
+$body-font: ('Segoe UI', system-ui, sans-serif);
+$heading-font: (Georgia, 'Times New Roman', serif);
+$font-sizes: (
+  small: f.rem(14px),
+  body: f.rem(16px),
+  compact: f.rem(15px),
+);
+
+$space-xs: f.rem(6.4px);
+$space-sm: f.rem(12px);
+$space-md: f.rem(16px);
+$space-lg: f.rem(20px);
+$space-xl: f.rem(32px);
+$content-width: f.rem(1104px);
+$line-width: 1px;
+
+$radii: (
+  image: f.rem(3.2px),
+  control: f.rem(4px),
+  panel: f.rem(5.6px),
+);

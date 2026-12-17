@@ -1,0 +1,14 @@
+@use '../utils' as u;
+
+.profile-layout {
+  display: grid;
+  gap: u.$space-xl;
+  align-items: start;
+  padding-block: clamp(2.75rem, 6.5vw, 5rem);
+
+  @include u.respond-to(tablet) {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(2.75rem, 8vw, 7rem);
+    align-items: end;
+  }
+}
